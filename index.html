@@ -966,6 +966,123 @@
         flex-direction: column;
       }
     }
+
+    .signup-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      padding: 44px;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .signup-card h2 {
+      margin-bottom: 12px;
+    }
+
+    .signup-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .signup-form label {
+      font-weight: 700;
+      color: var(--forest);
+    }
+
+    .signup-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .signup-row input[type="email"] {
+      flex: 1;
+      min-width: 0;
+      font: inherit;
+      color: var(--text);
+      padding: 13px 18px;
+      border-radius: 999px;
+      border: 1px solid #8c867b;
+      background: white;
+    }
+
+    .signup-row .btn {
+      min-height: 48px;
+    }
+
+    .signup-row input[type="email"]:focus-visible {
+      outline: 3px solid rgba(47, 143, 70, 0.35);
+      outline-offset: 1px;
+      border-color: var(--forest);
+    }
+
+    .signup-consent {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.55;
+      font-weight: 500;
+    }
+
+    .signup-form .signup-consent {
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .signup-consent input {
+      margin-top: 4px;
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      accent-color: var(--forest);
+    }
+
+    .signup-consent a {
+      color: var(--forest);
+      text-decoration: underline;
+    }
+
+    .signup-trap {
+      position: absolute;
+      left: -10000px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    .signup-status {
+      min-height: 1.5em;
+      font-weight: 600;
+      color: var(--forest);
+    }
+
+    .signup-status.is-error {
+      color: #a8322d;
+    }
+
+    .signup-form button[disabled] {
+      opacity: 0.6;
+      cursor: progress;
+      transform: none;
+    }
+
+    @media (max-width: 940px) {
+      .signup-card {
+        grid-template-columns: 1fr;
+        padding: 32px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .signup-row {
+        flex-direction: column;
+      }
+    }
   </style>
   <!-- Cloudflare Web Analytics -->
   <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6eebdc6e74884f5299e6fb8c3ee707c4"}'></script>
@@ -1114,9 +1231,9 @@
             <p>Voyez vos plantes dans votre espace avant même de les acheter ou de les planter.</p>
           </article>
           <article class="card">
-            <div class="card-icon">🧠</div>
-            <h3>Recommandations IA</h3>
-            <p>Obtenez des suggestions adaptées à votre environnement et à vos envies.</p>
+            <div class="card-icon">🌱</div>
+            <h3>Plantes adaptées à votre terrain</h3>
+            <p>Exposition, sol, surface, temps d’entretien : vos réponses écartent les plantes qui ne tiendraient pas chez vous.</p>
           </article>
           <article class="card">
             <div class="card-icon">📅</div>
@@ -1124,9 +1241,9 @@
             <p>Gardez le rythme avec des rappels et des conseils pour chaque plante.</p>
           </article>
           <article class="card">
-            <div class="card-icon">✨</div>
-            <h3>Génération de plantes</h3>
-            <p>Imaginez de nouvelles compositions et explorez différents styles de jardin.</p>
+            <div class="card-icon">🩺</div>
+            <h3>Diagnostic santé</h3>
+            <p>Une plante qui va mal ? Prenez-la en photo : Arbore l’analyse par IA et vous propose quoi faire. Un avis, pas un diagnostic certain.</p>
           </article>
         </div>
       </div>
@@ -1265,7 +1382,7 @@
         <div class="section-header">
           <div class="section-label">FAQ</div>
           <h2>Questions fréquentes.</h2>
-          <p>Une section utile pour rassurer les visiteurs et améliorer le référencement du site.</p>
+          <p>Les réponses aux questions qu’on nous pose le plus souvent.</p>
         </div>
 
         <div class="faq-list">
@@ -1287,8 +1404,49 @@
           </details>
           <details>
             <summary>Comment sont générées les recommandations ?</summary>
-            <p>Les recommandations prennent en compte l’environnement, les besoins des plantes et les préférences de l’utilisateur pour proposer des choix plus adaptés.</p>
+            <p>À partir de vos réponses au questionnaire : exposition, sol, surface, temps d’entretien et présence d’enfants ou d’animaux. Arbore écarte les plantes qui ne conviennent pas, puis classe les autres. Ce calcul se fait sur votre téléphone, sans IA.</p>
           </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="inscription">
+      <div class="container">
+        <div class="signup-card">
+          <div>
+            <div class="section-label">Nouvelles d’Arbore</div>
+            <h2>Être prévenu des nouveautés.</h2>
+            <p class="large-text">
+              Une nouvelle version, une nouvelle plante au catalogue, un appel à testeurs :
+              laissez votre adresse, on vous écrit quand il y a du nouveau. Pas plus.
+            </p>
+          </div>
+
+          <form class="signup-form" id="signup-form" novalidate
+                data-endpoint="https://api.arbore.app/public/inscriptions" data-source="landing-inscription">
+            <label for="signup-email">Votre adresse e-mail</label>
+            <div class="signup-row">
+              <input id="signup-email" name="email" type="email" autocomplete="email" inputmode="email"
+                     placeholder="vous@exemple.fr" required maxlength="254" />
+              <button class="btn btn-primary" type="submit">M’inscrire</button>
+            </div>
+
+            <label class="signup-consent" for="signup-consent">
+              <input id="signup-consent" name="consentement" type="checkbox" required />
+              <span>
+                J’accepte qu’Arbore m’écrive à cette adresse pour me donner des nouvelles de l’application.
+                Je peux me désinscrire à tout moment en écrivant à support@arbore.app.
+                <a href="privacy.html">Politique de confidentialité</a>
+              </span>
+            </label>
+
+            <div class="signup-trap" aria-hidden="true">
+              <label for="signup-website">Ne pas remplir</label>
+              <input id="signup-website" name="siteWeb" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <p class="signup-status" id="signup-status" role="status" aria-live="polite"></p>
+          </form>
         </div>
       </div>
     </section>
@@ -1324,5 +1482,79 @@
       </div>
     </div>
   </footer>
+  <script>
+    (function () {
+      var form = document.getElementById('signup-form');
+      if (!form) return;
+      var email = document.getElementById('signup-email');
+      var consent = document.getElementById('signup-consent');
+      var trap = document.getElementById('signup-website');
+      var status = document.getElementById('signup-status');
+      var button = form.querySelector('button[type="submit"]');
+
+      // En local seulement, ?api=… permet de viser un backend de développement.
+      var endpoint = form.getAttribute('data-endpoint');
+      var local = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+      var override = new URLSearchParams(location.search).get('api');
+      if (local && override) endpoint = override;
+
+      function show(message, isError) {
+        status.textContent = message;
+        status.classList.toggle('is-error', Boolean(isError));
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var value = email.value.trim();
+        if (!value) {
+          show('Indiquez votre adresse e-mail.', true);
+          email.focus();
+          return;
+        }
+        if (!email.checkValidity()) {
+          show('Cette adresse ne semble pas valide. Vérifiez-la, puis réessayez.', true);
+          email.focus();
+          return;
+        }
+        if (!consent.checked) {
+          show('Cochez la case pour accepter de recevoir nos nouvelles.', true);
+          consent.focus();
+          return;
+        }
+
+        button.disabled = true;
+        show('Envoi…', false);
+
+        fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: value,
+            consentement: true,
+            source: form.getAttribute('data-source'),
+            siteWeb: trap.value
+          })
+        })
+          .then(function (response) {
+            if (response.status === 201) {
+              form.reset();
+              show('C’est noté : on vous écrira quand il y aura du nouveau.', false);
+            } else if (response.status === 429) {
+              show('Trop d’essais d’un coup. Réessayez dans une heure.', true);
+            } else if (response.status === 400) {
+              show('Cette adresse ne semble pas valide. Vérifiez-la, puis réessayez.', true);
+            } else {
+              show('L’inscription n’a pas abouti. Réessayez plus tard, ou écrivez-nous à support@arbore.app.', true);
+            }
+          })
+          .catch(function () {
+            show('L’inscription n’a pas abouti. Vérifiez votre connexion, puis réessayez.', true);
+          })
+          .then(function () {
+            button.disabled = false;
+          });
+      });
+    })();
+  </script>
 </body>
 </html>
