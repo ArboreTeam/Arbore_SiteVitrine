@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Arbore</title>
-  <meta name="description" content="Arbore est une application qui vous aide à choisir vos plantes, les placer en 3D et suivre leur entretien au quotidien." />
+  <meta name="description" content="Arbore est une application qui t’aide à choisir tes plantes, à les placer en 3D et à suivre leur entretien au quotidien." />
   <meta name="keywords" content="Arbore, jardin, plantes, application plantes, jardinage, IA, 3D, réalité augmentée, entretien plantes" />
   <meta name="author" content="Arbore" />
   <meta name="application-name" content="Arbore" />
@@ -14,7 +14,7 @@
 
   <meta property="og:title" content="Arbore" />
   <meta property="og:site_name" content="Arbore" />
-  <meta property="og:description" content="Choisissez vos plantes, visualisez votre jardin en 3D et suivez les bons conseils d’entretien." />
+  <meta property="og:description" content="Choisis tes plantes, visualise ton jardin en 3D et suis les bons conseils d’entretien." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.arbore.app/" />
   <meta property="og:image" content="https://www.arbore.app/og-image.png" />
@@ -966,6 +966,123 @@
         flex-direction: column;
       }
     }
+
+    .signup-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      padding: 44px;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .signup-card h2 {
+      margin-bottom: 12px;
+    }
+
+    .signup-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .signup-form label {
+      font-weight: 700;
+      color: var(--forest);
+    }
+
+    .signup-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .signup-row input[type="email"] {
+      flex: 1;
+      min-width: 0;
+      font: inherit;
+      color: var(--text);
+      padding: 13px 18px;
+      border-radius: 999px;
+      border: 1px solid #8c867b;
+      background: white;
+    }
+
+    .signup-row .btn {
+      min-height: 48px;
+    }
+
+    .signup-row input[type="email"]:focus-visible {
+      outline: 3px solid rgba(47, 143, 70, 0.35);
+      outline-offset: 1px;
+      border-color: var(--forest);
+    }
+
+    .signup-consent {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.55;
+      font-weight: 500;
+    }
+
+    .signup-form .signup-consent {
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .signup-consent input {
+      margin-top: 4px;
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      accent-color: var(--forest);
+    }
+
+    .signup-consent a {
+      color: var(--forest);
+      text-decoration: underline;
+    }
+
+    .signup-trap {
+      position: absolute;
+      left: -10000px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    .signup-status {
+      min-height: 1.5em;
+      font-weight: 600;
+      color: var(--forest);
+    }
+
+    .signup-status.is-error {
+      color: #a8322d;
+    }
+
+    .signup-form button[disabled] {
+      opacity: 0.6;
+      cursor: progress;
+      transform: none;
+    }
+
+    @media (max-width: 940px) {
+      .signup-card {
+        grid-template-columns: 1fr;
+        padding: 32px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .signup-row {
+        flex-direction: column;
+      }
+    }
   </style>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8e5d55afe04d419cba1bcd879d1422dc"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
@@ -997,9 +1114,9 @@
       <div class="container hero-grid">
         <div>
           <div class="eyebrow"><span class="eyebrow-dot"></span> grow with harmony</div>
-          <h1>Imaginez votre jardin avant même de planter.</h1>
+          <h1>Imagine ton jardin avant même de planter.</h1>
           <p>
-            Arbore vous aide à choisir les bonnes plantes, à les placer en 3D dans votre espace
+            Arbore t’aide à choisir les bonnes plantes, à les placer en 3D dans ton espace
             et à suivre leur entretien au quotidien.
           </p>
 
@@ -1064,7 +1181,7 @@
           <div class="section-label">La solution</div>
           <h2>Arbore transforme le jardinage en expérience guidée.</h2>
           <p class="large-text">
-            De l’idée à l’entretien, Arbore vous accompagne avec une approche simple : visualiser,
+            De l’idée à l’entretien, Arbore t’accompagne avec une approche simple : visualiser,
             comprendre, puis agir avec les bons conseils.
           </p>
         </div>
@@ -1073,22 +1190,22 @@
           <div class="step">
             <div class="step-number">01</div>
             <div>
-              <h3>Scannez votre jardin</h3>
-              <p>Analysez votre espace pour mieux comprendre les possibilités d’aménagement.</p>
+              <h3>Scanne ton jardin</h3>
+              <p>Analyse ton espace pour mieux comprendre les possibilités d’aménagement.</p>
             </div>
           </div>
           <div class="step">
             <div class="step-number">02</div>
             <div>
-              <h3>Visualisez en 3D</h3>
-              <p>Placez vos plantes et projetez le rendu avant de passer à l’action.</p>
+              <h3>Visualise en 3D</h3>
+              <p>Place tes plantes et projette le rendu avant de passer à l’action.</p>
             </div>
           </div>
           <div class="step">
             <div class="step-number">03</div>
             <div>
-              <h3>Suivez les conseils</h3>
-              <p>Recevez des recommandations pour prendre soin de vos plantes au quotidien.</p>
+              <h3>Suis les conseils</h3>
+              <p>Reçois des recommandations pour prendre soin de tes plantes au quotidien.</p>
             </div>
           </div>
         </div>
@@ -1099,7 +1216,7 @@
       <div class="container">
         <div class="section-header">
           <div class="section-label">Fonctionnalités</div>
-          <h2>Tout ce qu’il faut pour créer un jardin qui vous ressemble.</h2>
+          <h2>Tout ce qu’il faut pour créer un jardin qui te ressemble.</h2>
           <p>
             Arbore réunit visualisation, intelligence et suivi dans une seule expérience simple à utiliser.
           </p>
@@ -1109,22 +1226,22 @@
           <article class="card">
             <div class="card-icon">🧊</div>
             <h3>Visualisation 3D</h3>
-            <p>Voyez vos plantes dans votre espace avant même de les acheter ou de les planter.</p>
+            <p>Vois tes plantes dans ton espace avant même de les acheter ou de les planter.</p>
           </article>
           <article class="card">
-            <div class="card-icon">🧠</div>
-            <h3>Recommandations IA</h3>
-            <p>Obtenez des suggestions adaptées à votre environnement et à vos envies.</p>
+            <div class="card-icon">🌱</div>
+            <h3>Plantes adaptées à ton terrain</h3>
+            <p>Exposition, sol, surface, temps d’entretien : tes réponses écartent les plantes qui ne tiendraient pas chez toi.</p>
           </article>
           <article class="card">
             <div class="card-icon">📅</div>
             <h3>Suivi d’entretien</h3>
-            <p>Gardez le rythme avec des rappels et des conseils pour chaque plante.</p>
+            <p>Garde le rythme avec des rappels et des conseils pour chaque plante.</p>
           </article>
           <article class="card">
-            <div class="card-icon">✨</div>
-            <h3>Génération de plantes</h3>
-            <p>Imaginez de nouvelles compositions et explorez différents styles de jardin.</p>
+            <div class="card-icon">🩺</div>
+            <h3>Diagnostic santé</h3>
+            <p>Une plante qui va mal ? Prends-la en photo : Arbore l’analyse par IA et te propose quoi faire. Un avis, pas un diagnostic certain.</p>
           </article>
         </div>
       </div>
@@ -1136,7 +1253,7 @@
           <div class="section-label">Accéder à Arbore</div>
           <h2>Disponible sur mobile et sur le web.</h2>
           <p>
-            Préparez votre jardin depuis votre téléphone, puis retrouvez votre espace depuis votre navigateur.
+            Prépare ton jardin depuis ton téléphone, puis retrouve ton espace depuis ton navigateur.
           </p>
         </div>
 
@@ -1144,7 +1261,7 @@
           <article class="download-card" id="app-mobile">
             <div>
               <div class="section-label">Application mobile</div>
-              <h2>Téléchargez Arbore sur l’App Store.</h2>
+              <h2>Télécharge Arbore sur l’App Store.</h2>
               <p class="large-text">
                 Arbore est disponible gratuitement sur l’App Store, pour iPhone et iPad.
               </p>
@@ -1152,7 +1269,7 @@
                 <img class="qr-code-image" src="assets/arbore_appstore_qrcode.png" alt="QR code pour télécharger Arbore sur l’App Store" />
               </a>
               <p class="beta-note">
-                Vous voulez essayer les nouveautés en avance ? Scannez ce second QR code pour rejoindre la bêta TestFlight.
+                Tu veux essayer les nouveautés en avance ? Scanne ce second QR code pour rejoindre la bêta TestFlight.
               </p>
               <a class="qr-code-link qr-code-link-beta" href="https://testflight.apple.com/join/xyUGxhKH" target="_blank" rel="noopener noreferrer" aria-label="Rejoindre la bêta TestFlight d’Arbore">
                 <img class="qr-code-image" src="assets/arbore_testflight_qrcode.png" alt="QR code pour rejoindre la bêta TestFlight Arbore" />
@@ -1168,9 +1285,9 @@
           <article class="download-card green" id="app-web">
             <div>
               <div class="section-label">Application web</div>
-              <h2>Gérez vos jardins depuis le web.</h2>
+              <h2>Gère tes jardins depuis le web.</h2>
               <p class="large-text">
-                Accédez à votre espace, consultez vos recommandations et suivez vos plantes depuis votre navigateur.
+                Accède à ton espace, consulte tes recommandations et suis tes plantes depuis ton navigateur.
               </p>
               <div class="web-preview" aria-hidden="true">
                 <div class="web-bar">
@@ -1198,9 +1315,9 @@
       <div class="container">
         <div class="section-header">
           <div class="section-label">Communauté</div>
-          <h2>Suivez l’aventure Arbore.</h2>
+          <h2>Suis l’aventure Arbore.</h2>
           <p>
-            Retrouvez les coulisses du projet, les nouveautés, les démos et les prochaines annonces sur nos réseaux.
+            Retrouve les coulisses du projet, les nouveautés, les démos et les prochaines annonces sur nos réseaux.
           </p>
         </div>
 
@@ -1243,7 +1360,7 @@
               </svg>
             </div>
             <h3>Discord</h3>
-            <p>Rejoignez la communauté et partagez vos retours.</p>
+            <p>Rejoins la communauté et partage tes retours.</p>
           </a>
           <a class="social-card linkedin" href="https://www.linkedin.com/company/arbore-app" target="_blank" rel="noopener noreferrer" aria-label="Suivre Arbore sur LinkedIn">
             <div class="social-icon" aria-hidden="true">
@@ -1252,7 +1369,7 @@
               </svg>
             </div>
             <h3>LinkedIn</h3>
-            <p>Suivez l’avancement professionnel du projet.</p>
+            <p>Suis l’avancement professionnel du projet.</p>
           </a>
         </div>
       </div>
@@ -1263,7 +1380,7 @@
         <div class="section-header">
           <div class="section-label">FAQ</div>
           <h2>Questions fréquentes.</h2>
-          <p>Une section utile pour rassurer les visiteurs et améliorer le référencement du site.</p>
+          <p>Les réponses aux questions qu’on nous pose le plus souvent.</p>
         </div>
 
         <div class="faq-list">
@@ -1285,8 +1402,49 @@
           </details>
           <details>
             <summary>Comment sont générées les recommandations ?</summary>
-            <p>Les recommandations prennent en compte l’environnement, les besoins des plantes et les préférences de l’utilisateur pour proposer des choix plus adaptés.</p>
+            <p>À partir de tes réponses au questionnaire : exposition, sol, surface, temps d’entretien et présence d’enfants ou d’animaux. Arbore écarte les plantes qui ne conviennent pas, puis classe les autres. Ce calcul se fait sur ton téléphone, sans IA.</p>
           </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="inscription">
+      <div class="container">
+        <div class="signup-card">
+          <div>
+            <div class="section-label">Nouvelles d’Arbore</div>
+            <h2>Être prévenu des nouveautés.</h2>
+            <p class="large-text">
+              Une nouvelle version, une nouvelle plante au catalogue, un appel à testeurs :
+              laisse ton adresse, on t’écrit quand il y a du nouveau. Pas plus.
+            </p>
+          </div>
+
+          <form class="signup-form" id="signup-form" novalidate
+                data-endpoint="https://api.arbore.app/public/inscriptions" data-source="landing-inscription">
+            <label for="signup-email">Ton adresse e-mail</label>
+            <div class="signup-row">
+              <input id="signup-email" name="email" type="email" autocomplete="email" inputmode="email"
+                     placeholder="toi@exemple.fr" required maxlength="254" />
+              <button class="btn btn-primary" type="submit">M’inscrire</button>
+            </div>
+
+            <label class="signup-consent" for="signup-consent">
+              <input id="signup-consent" name="consentement" type="checkbox" required />
+              <span>
+                J’accepte qu’Arbore m’écrive à cette adresse pour me donner des nouvelles de l’application.
+                Je peux me désinscrire à tout moment en écrivant à support@arbore.app.
+                <a href="privacy.html">Politique de confidentialité</a>
+              </span>
+            </label>
+
+            <div class="signup-trap" aria-hidden="true">
+              <label for="signup-website">Ne pas remplir</label>
+              <input id="signup-website" name="siteWeb" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <p class="signup-status" id="signup-status" role="status" aria-live="polite"></p>
+          </form>
         </div>
       </div>
     </section>
@@ -1295,9 +1453,9 @@
       <div class="container">
         <div class="cta-box">
           <div>
-            <h2>Prêt à créer un jardin qui vous ressemble ?</h2>
+            <h2>Prêt à créer un jardin qui te ressemble ?</h2>
             <p>
-              Découvrez Arbore et transformez le jardinage en une expérience simple, visuelle et guidée.
+              Découvre Arbore et transforme le jardinage en une expérience simple, visuelle et guidée.
             </p>
           </div>
           <a class="btn btn-secondary" href="#app">Essayer Arbore</a>
@@ -1322,5 +1480,79 @@
       </div>
     </div>
   </footer>
+  <script>
+    (function () {
+      var form = document.getElementById('signup-form');
+      if (!form) return;
+      var email = document.getElementById('signup-email');
+      var consent = document.getElementById('signup-consent');
+      var trap = document.getElementById('signup-website');
+      var status = document.getElementById('signup-status');
+      var button = form.querySelector('button[type="submit"]');
+
+      // En local seulement, ?api=… permet de viser un backend de développement.
+      var endpoint = form.getAttribute('data-endpoint');
+      var local = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+      var override = new URLSearchParams(location.search).get('api');
+      if (local && override) endpoint = override;
+
+      function show(message, isError) {
+        status.textContent = message;
+        status.classList.toggle('is-error', Boolean(isError));
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var value = email.value.trim();
+        if (!value) {
+          show('Indique ton adresse e-mail.', true);
+          email.focus();
+          return;
+        }
+        if (!email.checkValidity()) {
+          show('Cette adresse ne semble pas valide. Vérifie-la, puis réessaie.', true);
+          email.focus();
+          return;
+        }
+        if (!consent.checked) {
+          show('Coche la case pour accepter de recevoir nos nouvelles.', true);
+          consent.focus();
+          return;
+        }
+
+        button.disabled = true;
+        show('Envoi…', false);
+
+        fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: value,
+            consentement: true,
+            source: form.getAttribute('data-source'),
+            siteWeb: trap.value
+          })
+        })
+          .then(function (response) {
+            if (response.status === 201) {
+              form.reset();
+              show('C’est noté : on t’écrira quand il y aura du nouveau.', false);
+            } else if (response.status === 429) {
+              show('Trop d’essais d’un coup. Réessaie dans une heure.', true);
+            } else if (response.status === 400) {
+              show('Cette adresse ne semble pas valide. Vérifie-la, puis réessaie.', true);
+            } else {
+              show('L’inscription n’a pas abouti. Réessaie plus tard, ou écris-nous à support@arbore.app.', true);
+            }
+          })
+          .catch(function () {
+            show('L’inscription n’a pas abouti. Vérifie ta connexion, puis réessaie.', true);
+          })
+          .then(function () {
+            button.disabled = false;
+          });
+      });
+    })();
+  </script>
 </body>
 </html>
