@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arbore</title>
-  <meta name="description" content="Arbore est une application qui vous aide à choisir vos plantes, les placer en 3D et suivre leur entretien au quotidien." />
+  <title>Arbore – Application pour aménager son jardin en 3D</title>
+  <meta name="description" content="Choisissez des plantes adaptées à votre terrain et visualisez-les en 3D dans votre jardin avant achat. Arbore est disponible gratuitement sur iPhone et iPad." />
   <meta name="keywords" content="Arbore, jardin, plantes, application plantes, jardinage, IA, 3D, réalité augmentée, entretien plantes" />
   <meta name="author" content="Arbore" />
   <meta name="application-name" content="Arbore" />
@@ -12,13 +12,17 @@
   <meta name="theme-color" content="#123d2a" />
   <link rel="canonical" href="https://www.arbore.app/" />
 
-  <meta property="og:title" content="Arbore" />
+  <meta property="og:title" content="Arbore – Choisir ses plantes et visualiser son jardin en 3D" />
   <meta property="og:site_name" content="Arbore" />
   <meta property="og:description" content="Choisissez vos plantes, visualisez votre jardin en 3D et suivez les bons conseils d’entretien." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.arbore.app/" />
   <meta property="og:image" content="https://www.arbore.app/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Arbore : imagine ton jardin avant même de planter." />
 
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" sizes="48x48" href="https://www.arbore.app/favicon.png" />
   <link rel="icon" type="image/png" sizes="48x48" href="https://www.arbore.app/assets/favicon-48x48.png" />
   <link rel="shortcut icon" href="https://www.arbore.app/favicon.ico" />
@@ -61,12 +65,13 @@
       --forest: #123d2a;
       --forest-2: #194d36;
       --green: #2f8f46;
+      --green-text: #297d3d; /* --green sur crème : 3,7:1. Celui-ci : 4,6:1 (WCAG AA). */
       --mint: #c9f4df;
       --mint-soft: #ecfff5;
       --cream: #f7f3ec;
       --paper: #fffdf8;
       --text: #173326;
-      --muted: #65756d;
+      --muted: #617169; /* était #65756d : 4,4:1 sur crème, sous le seuil AA */
       --line: rgba(18, 61, 42, 0.12);
       --shadow: 0 24px 70px rgba(18, 61, 42, 0.14);
       --radius-xl: 28px;
@@ -250,8 +255,8 @@
 
     h1 {
       font-size: clamp(3rem, 6vw, 5.8rem);
-      line-height: 0.95;
-      letter-spacing: -0.075em;
+      line-height: 1.04;
+      letter-spacing: -0.045em;
       color: var(--forest);
       margin-bottom: 24px;
     }
@@ -271,23 +276,14 @@
       margin-bottom: 34px;
     }
 
-    .trust-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 0.92rem;
-    }
-
-    .trust-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 13px;
-      background: rgba(255, 255, 255, 0.65);
-      border: 1px solid var(--line);
-      border-radius: 999px;
+    .calculator-link {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 8px 0;
+      color: var(--forest);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 4px;
     }
 
     .phone-stage {
@@ -329,6 +325,11 @@
       background: #f2f1ec;
       overflow: hidden;
       position: relative;
+    }
+
+    .phone-screen picture {
+      display: block;
+      height: 100%;
     }
 
     .phone-capture {
@@ -409,7 +410,7 @@
     }
 
     .section-label {
-      color: var(--green);
+      color: var(--green-text);
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -935,6 +936,11 @@
         width: 100%;
       }
 
+      .hero-actions .btn {
+        white-space: normal;
+        text-align: center;
+      }
+
       .phone {
         width: 245px;
         height: 500px;
@@ -973,15 +979,15 @@
   <header class="nav">
     <div class="container nav-inner">
       <a href="#top" class="brand" aria-label="Arbore accueil">
-        <img class="logo-mark" src="assets/arbore_logo.png" alt="" />
+        <img class="logo-mark" src="assets/arbore_logo-128.png" width="38" height="38" alt="" />
         <span>Arbore</span>
       </a>
 
       <nav class="nav-links" aria-label="Navigation principale">
-        <a href="#probleme">Problème</a>
+        <a href="#probleme">Conseils</a>
         <a href="#solution">Solution</a>
         <a href="#fonctionnalites">Fonctionnalités</a>
-        <a href="#app">Apps</a>
+        <a href="#app">Applications</a>
         <a href="#faq">FAQ</a>
       </nav>
 
@@ -996,23 +1002,20 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="eyebrow"><span class="eyebrow-dot"></span> grow with harmony</div>
-          <h1>Imaginez votre jardin avant même de planter.</h1>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> Application de jardinage en 3D</div>
+          <h1>Visualisez votre jardin en 3D avant de planter.</h1>
           <p>
-            Arbore vous aide à choisir les bonnes plantes, à les placer en 3D dans votre espace
-            et à suivre leur entretien au quotidien.
+            Choisissez des plantes adaptées à votre sol et à l’exposition de votre jardin. Avec la caméra de votre iPhone, voyez la place qu’elles prendront avant de les acheter.
           </p>
 
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#app-mobile">Télécharger l’app mobile</a>
+            <a class="btn btn-primary" href="https://apps.apple.com/fr/app/arbore/id6762100087">Télécharger sur l’App Store</a>
             <a class="btn btn-secondary" href="https://web.arbore.app/" target="_blank" rel="noopener noreferrer">Ouvrir l’app web</a>
           </div>
 
-          <div class="trust-row">
-            <span class="trust-pill">🌱 Recommandations intelligentes</span>
-            <span class="trust-pill">📱 Mobile & Web</span>
-            <span class="trust-pill">🧠 IA & 3D</span>
-          </div>
+          <a class="calculator-link" href="/calculateur-plantes-massif/">
+            Combien de plants pour mon massif ? <span aria-hidden="true">→</span>
+          </a>
         </div>
 
         <div class="phone-stage" aria-label="Aperçu de l'application Arbore">
@@ -1020,7 +1023,10 @@
 
           <div class="phone">
             <div class="phone-screen">
-              <img class="phone-capture" src="assets/arbore_app_capture.jpg" alt="Capture de l'application Arbore affichant l'accueil et les jardins" />
+              <picture>
+                <source type="image/webp" srcset="assets/arbore_app_capture-600.webp 600w, assets/arbore_app_capture-870.webp 870w" sizes="290px" />
+                <img class="phone-capture" src="assets/arbore_app_capture-600.jpg" width="600" height="1300" fetchpriority="high" alt="Capture de l'application Arbore affichant l'accueil et les jardins" />
+              </picture>
             </div>
           </div>
         </div>
@@ -1030,11 +1036,10 @@
     <section id="probleme">
       <div class="container">
         <div class="section-header">
-          <div class="section-label">Le problème</div>
-          <h2>Les plantes donnent envie. Leur entretien, beaucoup moins.</h2>
+          <div class="section-label">Au jardin</div>
+          <h2>Comment choisir les plantes de son jardin ?</h2>
           <p>
-            Beaucoup de personnes veulent un bel espace vert, mais se retrouvent bloquées dès le départ :
-            choix des plantes, emplacement, lumière, arrosage, entretien… tout devient vite flou.
+            Un massif au soleil et un coin sous un arbre offrent des conditions différentes. Avant de choisir une plante, observez la lumière et le sol à l’endroit où elle poussera.
           </p>
         </div>
 
@@ -1042,17 +1047,18 @@
           <article class="card">
             <div class="card-icon">🌿</div>
             <h3>Quelles plantes choisir ?</h3>
-            <p>Sans guidance, on choisit souvent des plantes qui ne sont pas adaptées à son environnement.</p>
+            <p>Comparez les besoins indiqués sur chaque fiche avec l’exposition de votre jardin et l’humidité du sol.</p>
           </article>
           <article class="card">
             <div class="card-icon">📍</div>
-            <h3>Où les placer ?</h3>
-            <p>Lumière, espace, humidité : le bon emplacement change tout pour la santé d’une plante.</p>
+            <h3>Combien de plants prévoir ?</h3>
+            <p>Avec 50 cm entre les plants, un massif de 3 m sur 2 m accueille 24 plants en rangées régulières.</p>
+            <a class="calculator-link" href="/calculateur-plantes-massif/">Calculer le nombre de plants</a>
           </article>
           <article class="card">
             <div class="card-icon">💧</div>
             <h3>Comment les entretenir ?</h3>
-            <p>Arrosage, rappels, conseils : sans suivi, les plantes sont vite oubliées ou mal entretenues.</p>
+            <p>Consultez la fiche de chaque plante et programmez un rappel pour vérifier si elle a besoin d’eau.</p>
           </article>
         </div>
       </div>
@@ -1112,9 +1118,9 @@
             <p>Voyez vos plantes dans votre espace avant même de les acheter ou de les planter.</p>
           </article>
           <article class="card">
-            <div class="card-icon">🧠</div>
-            <h3>Recommandations IA</h3>
-            <p>Obtenez des suggestions adaptées à votre environnement et à vos envies.</p>
+            <div class="card-icon">🌱</div>
+            <h3>Choix selon le terrain</h3>
+            <p>Précisez le type de sol et l’exposition de votre jardin pour obtenir une sélection de plantes.</p>
           </article>
           <article class="card">
             <div class="card-icon">📅</div>
@@ -1122,9 +1128,9 @@
             <p>Gardez le rythme avec des rappels et des conseils pour chaque plante.</p>
           </article>
           <article class="card">
-            <div class="card-icon">✨</div>
-            <h3>Génération de plantes</h3>
-            <p>Imaginez de nouvelles compositions et explorez différents styles de jardin.</p>
+            <div class="card-icon">📷</div>
+            <h3>Suivi de la santé</h3>
+            <p>Prenez une plante en photo pour obtenir des pistes sur son état de santé.</p>
           </article>
         </div>
       </div>
@@ -1263,7 +1269,7 @@
         <div class="section-header">
           <div class="section-label">FAQ</div>
           <h2>Questions fréquentes.</h2>
-          <p>Une section utile pour rassurer les visiteurs et améliorer le référencement du site.</p>
+          <p>Les réponses aux questions qu’on nous pose le plus souvent.</p>
         </div>
 
         <div class="faq-list">
@@ -1309,7 +1315,7 @@
   <footer>
     <div class="container footer-inner">
       <div class="brand">
-        <img class="logo-mark" src="assets/arbore_logo.png" alt="" />
+        <img class="logo-mark" src="assets/arbore_logo-128.png" width="38" height="38" alt="" />
         <span>Arbore</span>
       </div>
       <div class="footer-links">
