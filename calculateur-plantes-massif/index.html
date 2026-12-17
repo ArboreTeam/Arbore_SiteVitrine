@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Combien de plants par m² ? Calculateur de massif | Arbore</title>
+  <meta name="description" content="Calculez le nombre de plants pour un massif rectangulaire selon sa longueur, sa largeur et la distance de plantation. Plan en rangées et exemples gratuits.">
+  <link rel="canonical" href="https://www.arbore.app/calculateur-plantes-massif/">
+  <meta property="og:url" content="https://www.arbore.app/calculateur-plantes-massif/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Combien de plants pour mon massif ?">
+  <meta property="og:description" content="Entrez les dimensions du massif et l’espacement entre les plants pour obtenir votre plan de plantation gratuit.">
+  <meta property="og:image" content="https://www.arbore.app/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="massif.css">
+  <script defer src="massif.js"></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8e5d55afe04d419cba1bcd879d1422dc"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+  <header>
+    <a class="brand" href="/"><img src="/assets/arbore_logo-128.png" width="38" height="38" alt="">Arbore</a>
+    <a href="/#app">Découvrir l’application</a>
+  </header>
+  <main>
+    <h1>Combien de plants pour mon massif ?</h1>
+    <p>Indiquez les dimensions du rectangle à planter et la distance conseillée entre deux plants. Le plan se met à jour à chaque changement.</p>
+    <noscript>Activez JavaScript pour personnaliser le calcul ou utilisez la méthode ci-dessous.</noscript>
+    <div class="calculator">
+      <fieldset>
+        <legend>Dimensions du massif</legend>
+        <label>Longueur (m) <input id="length" inputmode="decimal" value="3" maxlength="8"></label>
+        <label>Largeur (m) <input id="width" inputmode="decimal" value="2" maxlength="8"></label>
+        <label>Espacement (cm) <input id="spacing" inputmode="decimal" value="50" maxlength="8"></label>
+        <small>Relevez l’espacement sur l’étiquette de la plante. Il se mesure du centre d’un plant au centre du suivant.</small>
+      </fieldset>
+      <section aria-label="Plan de plantation">
+        <output for="length width spacing" aria-live="polite" aria-atomic="true">
+          <strong id="total">24 plants</strong>
+          <span id="detail">4 rangées de 6 plants sur 6 m²</span>
+        </output>
+        <div id="plan" aria-hidden="true"></div>
+        <small id="caption">Chaque point représente un plant.</small>
+      </section>
+    </div>
+    <article>
+      <h2>Comment calculer le nombre de plants par m² ?</h2>
+      <p>Pour une plantation en carré, divisez 100 par la distance en centimètres, puis multipliez le résultat par lui-même. À 50 cm, on obtient 2 × 2, soit 4 plants par m². À 40 cm, la densité théorique est de 6,25 plants par m².</p>
+      <h2>Pourquoi compter les rangées ?</h2>
+      <p>Dans un massif de 3 m sur 2 m avec un espacement de 40 cm, on peut placer 7 plants dans la longueur et 5 dans la largeur, soit 35 plants. Le calculateur arrondit chaque dimension à l’entier inférieur pour garder au moins un demi-espacement sur les bords.</p>
+      <p>Pour reporter ce plan au sol, centrez les rangées. Dans cet exemple, le premier plant se trouve à 30 cm du petit côté et à 20 cm du grand côté. Prévoyez un calcul séparé pour chaque zone si les variétés demandent des distances différentes. Le calcul ne couvre pas les plantations en quinconce.</p>
+      <h2>À quoi ressemblera le massif ?</h2>
+      <p>Avec Arbore, choisissez des plantes selon le sol et l’exposition, puis visualisez leur emplacement en 3D dans votre jardin avec la caméra de votre iPhone.</p>
+      <a class="button" href="https://apps.apple.com/fr/app/arbore/id6762100087">Voir Arbore sur l’App Store</a>
+    </article>
+  </main>
+  <footer><a href="/">Accueil</a><a href="/privacy.html">Confidentialité</a><a href="/mentions-legales.html">Mentions légales</a></footer>
+</body>
+</html>
