@@ -647,42 +647,45 @@
       font-weight: 700;
     }
 
-    .web-preview {
-      margin-top: 26px;
-      border-radius: 22px;
-      overflow: hidden;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255,255,255,0.14);
+    #app-web {
+      scroll-margin-top: 90px;
     }
 
-    .web-bar {
+    .web-tools {
+      list-style: none;
+      margin: 28px 0;
+      line-height: 1.55;
+    }
+
+    .web-tools li {
+      padding: 18px 0;
+      border-top: 1px solid rgba(255,255,255,0.22);
+    }
+
+    .web-tools strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--mint);
+      font-size: 1.1rem;
+    }
+
+    #app-web .btn {
+      white-space: normal;
+      text-align: center;
+      background: white;
+    }
+
+    .web-account {
       display: flex;
-      gap: 7px;
-      padding: 12px;
-      border-bottom: 1px solid rgba(255,255,255,0.12);
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      margin-top: 22px;
     }
 
-    .web-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.38);
+    .web-account a, .faq-list a {
+      text-decoration: underline;
+      text-underline-offset: 4px;
     }
-
-    .web-body {
-      padding: 20px;
-      display: grid;
-      gap: 12px;
-    }
-
-    .web-line {
-      height: 12px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.24);
-    }
-
-    .web-line.short { width: 55%; }
-    .web-line.medium { width: 78%; }
 
     .community {
       background: var(--paper);
@@ -881,7 +884,7 @@
       font-weight: 600;
     }
 
-    @media (max-width: 940px) {
+    @media (max-width: 1040px) {
       .nav-links {
         display: none;
       }
@@ -916,6 +919,11 @@
 
       .nav-inner {
         height: 68px;
+        gap: 10px;
+      }
+
+      .nav-cta .btn-primary {
+        padding-inline: 12px;
       }
 
       .nav-cta .btn-secondary {
@@ -992,7 +1000,7 @@
       </nav>
 
       <div class="nav-cta">
-        <a class="btn btn-secondary" href="#communaute">Réseaux</a>
+        <a class="btn btn-secondary" href="https://web.arbore.app/login">Connexion web</a>
         <a class="btn btn-primary" href="#app">Essayer Arbore</a>
       </div>
     </div>
@@ -1010,7 +1018,7 @@
 
           <div class="hero-actions">
             <a class="btn btn-primary" href="https://apps.apple.com/fr/app/arbore/id6762100087">Télécharger sur l’App Store</a>
-            <a class="btn btn-secondary" href="https://web.arbore.app/" target="_blank" rel="noopener noreferrer">Ouvrir l’app web</a>
+            <a class="btn btn-secondary" href="https://web.arbore.app/">Ouvrir l’app web</a>
           </div>
 
           <a class="calculator-link" href="/calculateur-plantes-massif/">
@@ -1142,7 +1150,7 @@
           <div class="section-label">Accéder à Arbore</div>
           <h2>Disponible sur mobile et sur le web.</h2>
           <p>
-            Préparez votre jardin depuis votre téléphone, puis retrouvez votre espace depuis votre navigateur.
+            Créez votre jardin en réalité augmentée sur iPhone ou iPad. Sur le web, consultez le catalogue et organisez l’entretien de vos plantes.
           </p>
         </div>
 
@@ -1174,27 +1182,21 @@
           <article class="download-card green" id="app-web">
             <div>
               <div class="section-label">Application web</div>
-              <h2>Gérez vos jardins depuis le web.</h2>
-              <p class="large-text">
-                Accédez à votre espace, consultez vos recommandations et suivez vos plantes depuis votre navigateur.
-              </p>
-              <div class="web-preview" aria-hidden="true">
-                <div class="web-bar">
-                  <span class="web-dot"></span>
-                  <span class="web-dot"></span>
-                  <span class="web-dot"></span>
-                </div>
-                <div class="web-body">
-                  <div class="web-line short"></div>
-                  <div class="web-line medium"></div>
-                  <div class="web-line"></div>
-                  <div class="web-line medium"></div>
-                </div>
+              <h2>Retrouvez Arbore dans votre navigateur.</h2>
+              <p class="large-text">Sur ordinateur ou mobile, ouvrez votre espace sans installer l’application iOS.</p>
+              <div class="store-badges">
+                <a class="btn btn-secondary" href="https://web.arbore.app/">Ouvrir l’application web</a>
+              </div>
+              <div class="web-account">
+                <a href="https://web.arbore.app/login">Se connecter</a>
+                <a href="https://web.arbore.app/signup">Créer un compte</a>
               </div>
             </div>
-            <div class="store-badges">
-              <a class="btn btn-secondary" href="https://web.arbore.app/" target="_blank" rel="noopener noreferrer">Ouvrir l’application web</a>
-            </div>
+            <ul class="web-tools">
+              <li><strong>Catalogue de plantes</strong>Comparez les besoins des plantes en lumière et en eau.</li>
+              <li><strong>Calendrier d’arrosage</strong>Consultez les prochains arrosages de vos plantes.</li>
+              <li><strong>Guide des saisons</strong>Repérez les gestes d’entretien à prévoir ce mois-ci.</li>
+            </ul>
           </article>
         </div>
       </div>
@@ -1283,7 +1285,7 @@
           </details>
           <details>
             <summary>Puis-je utiliser Arbore depuis le web ?</summary>
-            <p>Oui. La plateforme web permet de retrouver son espace, gérer ses jardins et consulter ses recommandations.</p>
+            <p>Oui. Ouvrez <a href="https://web.arbore.app/">web.arbore.app</a> pour consulter le catalogue et votre calendrier d’arrosage. La création de jardins en réalité augmentée se fait dans l’application iOS.</p>
           </details>
           <details>
             <summary>Arbore fonctionne-t-elle pour les plantes d’intérieur ?</summary>
@@ -1320,6 +1322,7 @@
       </div>
       <div class="footer-links">
         <a href="mailto:support@arbore.app">support@arbore.app</a>
+        <a href="https://web.arbore.app/">Application web</a>
         <a href="support.html">Support</a>
         <a href="privacy.html">Confidentialité</a>
         <a href="terms.html">Conditions</a>
