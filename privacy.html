@@ -8,9 +8,8 @@
   <meta name="author" content="Arbore" />
   <meta name="robots" content="index, follow" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/inter.css">
 
   <style>
     :root {
@@ -219,8 +218,8 @@
           the EU General Data Protection Regulation (GDPR).
         </p>
         <span class="legal-date">
-          <span lang="fr">Dernière mise à jour : 21 décembre 2026 — version 2.6</span>
-          <span lang="en">Last updated: 21 December 2026 — version 2.6</span>
+          <span lang="fr">Dernière mise à jour : 21 décembre 2026 — version 2.7</span>
+          <span lang="en">Last updated: 21 December 2026 — version 2.7</span>
         </span>
       </div>
     </section>
@@ -247,6 +246,23 @@
             </p>
             <div class="callout">
               <p lang="fr">
+                <strong>Version 2.7.</strong> Nous nommons tous nos prestataires, dont l'hébergeur de notre
+                serveur (OVHcloud, en France) et les services publics utilisés pour le climat de votre jardin.
+                Nous précisons ce qui transite par des sociétés américaines (section 5), la durée de
+                conservation des journaux du serveur (30 jours) et le fait que votre adresse IP n'est jamais
+                conservée comme preuve de consentement. Ce site n'utilise plus Google Fonts : ses polices sont
+                hébergées avec lui.
+              </p>
+              <p lang="en">
+                <strong>Version 2.7.</strong> We now name all our providers, including the host of our server
+                (OVHcloud, in France) and the public services used for your garden's climate. We explain what
+                goes through US companies (section 5), how long server logs are kept (30 days), and that your
+                IP address is never kept as proof of consent. This website no longer uses Google Fonts: its
+                fonts are hosted with it.
+              </p>
+            </div>
+            <div class="callout" style="margin-top:12px">
+              <p lang="fr">
                 <strong>Version 2.6.</strong> Ce site permet désormais de laisser votre adresse e-mail pour
                 recevoir des nouvelles d'Arbore. Ce que nous en gardons, pourquoi et combien de temps est
                 décrit aux sections 2, 3 et 6.
@@ -260,15 +276,15 @@
               <p lang="fr">
                 <strong>Version 2.5.</strong> L'assistant et le diagnostic de plante ne passent plus par
                 Google (Gemini) mais par <strong>Mistral AI, hébergé dans l'Union européenne</strong>. Vos photos
-                et messages ne quittent donc plus l'Union pour ces deux fonctionnalités, et ne servent à
-                entraîner aucun modèle. Un réglage « Diagnostic et assistant par IA » permet désormais de
+                et messages sont donc analysés dans l'Union pour ces deux fonctionnalités (ils transitent
+                chiffrés par Cloudflare, voir section 5). Un réglage « Diagnostic et assistant par IA » permet désormais de
                 désactiver ces envois : le diagnostic s'effectue alors entièrement sur votre appareil.
               </p>
               <p lang="en">
                 <strong>Version 2.5.</strong> The assistant and plant diagnosis no longer go through
                 Google (Gemini) but through <strong>Mistral AI, hosted in the European Union</strong>. Your photos
-                and messages therefore no longer leave the Union for these two features, and are not used to
-                train any model. An “AI diagnosis and assistant” setting now lets you turn these transfers off:
+                and messages are therefore analysed within the Union for these two features (they pass,
+                encrypted, through Cloudflare: see section 5). An “AI diagnosis and assistant” setting now lets you turn these transfers off:
                 the diagnosis then runs entirely on your device.
               </p>
             </div>
@@ -310,24 +326,24 @@
                 <h3><span lang="fr">Consentements (RGPD)</span><span lang="en">Consent records (GDPR)</span></h3>
                 <ul lang="fr">
                   <li>Le détail des consentements que vous accordez ou retirez (type, version, date).</li>
-                  <li>Des métadonnées techniques (adresse IP, agent utilisateur) conservées comme preuve de consentement.</li>
+                  <li>L'agent utilisateur de l'appareil (type d'application et de système), conservé comme preuve de consentement. <strong>Votre adresse IP n'est jamais conservée</strong> avec un consentement.</li>
                 </ul>
                 <ul lang="en">
                   <li>The consents you grant or withdraw (type, version, timestamp).</li>
-                  <li>Technical metadata (IP address, user agent) kept as proof of consent.</li>
+                  <li>The device's user agent (app and system type), kept as proof of consent. <strong>Your IP address is never kept</strong> with a consent.</li>
                 </ul>
               </section>
               <section class="legal-block">
                 <h3><span lang="fr">Assistant, diagnostic et journaux</span><span lang="en">Assistant, diagnosis &amp; logs</span></h3>
                 <ul lang="fr">
                   <li>Messages et photos que vous choisissez d'envoyer à l'assistant ou au diagnostic de plante.</li>
-                  <li>Journaux serveur standards (adresse IP, horodatage, requête) à des fins de sécurité et de débogage.</li>
+                  <li>Journaux serveur (adresse IP tronquée, horodatage, requête) à des fins de sécurité et de débogage, conservés 30 jours.</li>
                   <li>Rapports de plantage transmis à Sentry, <strong>anonymes par défaut</strong> : pile d'appel, version de l'application et modèle d'appareil, sans aucun identifiant — ni compte, ni identifiant d'installation, ni adresse IP.</li>
                   <li>Si vous activez « Rattacher les diagnostics à mon compte » : votre identifiant Firebase est ajouté à ces rapports, ainsi que la structure de l'écran affiché et les appels réseau.</li>
                 </ul>
                 <ul lang="en">
                   <li>Messages and photos you choose to send to the assistant or plant diagnosis.</li>
-                  <li>Standard server logs (IP address, timestamp, request) for security and debugging.</li>
+                  <li>Server logs (truncated IP address, timestamp, request) for security and debugging, kept for 30 days.</li>
                   <li>Crash reports sent to Sentry, <strong>anonymous by default</strong>: call stack, app version and device model, with no identifier at all — not your account, not an installation identifier, not your IP address.</li>
                   <li>If you turn on “Link diagnostics to my account”: your Firebase identifier is added to those reports, along with the structure of the displayed screen and network calls.</li>
                 </ul>
@@ -391,7 +407,7 @@
               <tbody>
                 <tr><td><strong>Create and manage your account</strong>, sign you in, save and restore your gardens</td><td>Performance of a contract (Art. 6(1)(b))</td></tr>
                 <tr><td><strong>Match plants to your space</strong> using garden data</td><td>Performance of a contract (Art. 6(1)(b))</td></tr>
-                <tr><td><strong>Answer an AI assistant or diagnosis request</strong> when you submit a message or photo</td><td>Performance of a contract and consent for the photo (Art. 6(1)(a) and (b))</td></tr>
+                <tr><td><strong>Answer an AI assistant or diagnosis request</strong> when you submit a message or photo</td><td>Performance of a contract (Art. 6(1)(b)) — you trigger each submission</td></tr>
                 <tr><td><strong>Security</strong>, abuse prevention, debugging, service improvement</td><td>Legitimate interests (Art. 6(1)(f))</td></tr>
                 <tr><td><strong>Anonymous crash reports</strong></td><td>Outside the scope of the GDPR: these reports cannot identify you (recital 26)</td></tr>
                 <tr><td><strong>Linking diagnostics to your account</strong></td><td>Optional consent, off by default (Art. 6(1)(a))</td></tr>
@@ -417,11 +433,16 @@
               <thead><tr><th>Prestataire</th><th>Rôle</th></tr></thead>
               <tbody>
                 <tr><td><strong>Google Firebase Authentication</strong></td><td>Authentification et gestion des comptes</td></tr>
-                <tr><td><strong>Mistral AI</strong> (hébergé dans l'UE)</td><td>Traitement des messages et photos envoyés à l'assistant ou au diagnostic. Ces contenus ne servent pas à entraîner de modèle.</td></tr>
-                <tr><td><strong>Apple</strong> (Se connecter avec Apple)</td><td>Authentification, si vous la choisissez</td></tr>
-                <tr><td><strong>MongoDB Atlas</strong></td><td>Hébergement de la base de données (compte, jardins, consentements, inscriptions du site)</td></tr>
-                <tr><td><strong>Notre serveur API + Cloudflare</strong></td><td>Hébergement et diffusion sécurisée (TLS, CDN)</td></tr>
-                <tr><td><strong>Sentry</strong> (résidence UE)</td><td>Rapports de plantage — anonymes par défaut, rattachés à votre compte si vous l'activez</td></tr>
+                <tr><td><strong>Google</strong> et <strong>Apple</strong> (services de connexion)</td><td>« Continuer avec Google » et « Se connecter avec Apple », si vous les choisissez : ils vous identifient et nous transmettent votre e-mail et votre nom</td></tr>
+                <tr><td><strong>Mistral AI</strong> (hébergé dans l'UE)</td><td>Traitement des messages et photos envoyés à l'assistant ou au diagnostic. Entraînement de modèles : [À COMPLÉTER : réglage Mistral]. Durée de conservation chez Mistral : [À COMPLÉTER].</td></tr>
+                <tr><td><strong>MongoDB Atlas</strong> (région : [À COMPLÉTER])</td><td>Hébergement de la base de données (compte, jardins, consentements, inscriptions du site)</td></tr>
+                <tr><td><strong>OVHcloud</strong> (Gravelines, France)</td><td>Hébergement de notre serveur API, des fichiers qu'il sert et de ses journaux</td></tr>
+                <tr><td><strong>Cloudflare</strong> (société américaine)</td><td>Nom de domaine, chiffrement (TLS) et protection du trafic : tous les échanges entre l'app et notre serveur, photos et messages compris, passent par son réseau, chiffrés</td></tr>
+                <tr><td><strong>Sentry</strong> (société américaine, données stockées dans l'UE)</td><td>Rapports de plantage — anonymes par défaut, rattachés à votre compte si vous l'activez</td></tr>
+                <tr><td><strong>geo.api.gouv.fr</strong> (État français)</td><td>Retrouver la commune et le département d'un jardin, à partir du nom de ville ou de la position arrondie (environ 1 km), si vous localisez le jardin</td></tr>
+                <tr><td><strong>Météo-France</strong> (API publique)</td><td>Données climatiques du département ; seul le numéro de département est transmis</td></tr>
+                <tr><td><strong>Apple</strong> (Plans, géocodage)</td><td>Recherche d'adresse et conversion d'une position en nom de ville, faites par iOS quand vous localisez un jardin</td></tr>
+                <tr><td><strong>Apple</strong> (iCloud Mail)</td><td>Réception des e-mails envoyés à support@arbore.app (demandes d'aide, exercice de vos droits, désinscriptions)</td></tr>
                 <tr><td><strong>GitHub Pages</strong></td><td>Hébergement de ce site web</td></tr>
                 <tr><td><strong>Cloudflare Web Analytics</strong></td><td>Mesure d'audience de ce site web, sans cookie ni traceur (aucune donnée personnelle stockée)</td></tr>
               </tbody>
@@ -430,11 +451,16 @@
               <thead><tr><th>Provider</th><th>Role</th></tr></thead>
               <tbody>
                 <tr><td><strong>Google Firebase Authentication</strong></td><td>Authentication and account management</td></tr>
-                <tr><td><strong>Mistral AI</strong> (hosted in the EU)</td><td>Processing messages and photos submitted to the assistant or diagnosis. This content is not used to train any model.</td></tr>
-                <tr><td><strong>Apple</strong> (Sign in with Apple)</td><td>Authentication, if you choose it</td></tr>
-                <tr><td><strong>MongoDB Atlas</strong></td><td>Database hosting (account, gardens, consents, website sign-ups)</td></tr>
-                <tr><td><strong>Our API server + Cloudflare</strong></td><td>Hosting and secure delivery (TLS, CDN)</td></tr>
-                <tr><td><strong>Sentry</strong> (EU residency)</td><td>Crash reports — anonymous by default, linked to your account if you enable it</td></tr>
+                <tr><td><strong>Google</strong> and <strong>Apple</strong> (sign-in services)</td><td>“Continue with Google” and “Sign in with Apple”, if you choose them: they identify you and send us your email and name</td></tr>
+                <tr><td><strong>Mistral AI</strong> (hosted in the EU)</td><td>Processing messages and photos submitted to the assistant or diagnosis. Model training: [À COMPLÉTER: Mistral setting]. Retention at Mistral: [À COMPLÉTER].</td></tr>
+                <tr><td><strong>MongoDB Atlas</strong> (region: [À COMPLÉTER])</td><td>Database hosting (account, gardens, consents, website sign-ups)</td></tr>
+                <tr><td><strong>OVHcloud</strong> (Gravelines, France)</td><td>Hosting our API server, the files it serves and its logs</td></tr>
+                <tr><td><strong>Cloudflare</strong> (US company)</td><td>Domain name, encryption (TLS) and traffic protection: all exchanges between the app and our server, photos and messages included, go through its network, encrypted</td></tr>
+                <tr><td><strong>Sentry</strong> (US company, data stored in the EU)</td><td>Crash reports — anonymous by default, linked to your account if you enable it</td></tr>
+                <tr><td><strong>geo.api.gouv.fr</strong> (French State)</td><td>Finding a garden's municipality and département from the city name or the rounded position (about 1 km), if you locate the garden</td></tr>
+                <tr><td><strong>Météo-France</strong> (public API)</td><td>Climate data for the département; only the département number is sent</td></tr>
+                <tr><td><strong>Apple</strong> (Maps, geocoding)</td><td>Address search and converting a position into a city name, done by iOS when you locate a garden</td></tr>
+                <tr><td><strong>Apple</strong> (iCloud Mail)</td><td>Receiving emails sent to support@arbore.app (help requests, exercising your rights, unsubscribing)</td></tr>
                 <tr><td><strong>GitHub Pages</strong></td><td>Hosting this website</td></tr>
                 <tr><td><strong>Cloudflare Web Analytics</strong></td><td>Audience measurement for this website, without cookies or trackers (no personal data stored)</td></tr>
               </tbody>
@@ -462,22 +488,30 @@
           <div class="legal-section">
             <h2><span lang="fr">5. Transferts internationaux</span><span lang="en">5. International transfers</span></h2>
             <p lang="fr">
-              Certains prestataires (Google Firebase, Apple, MongoDB ou Cloudflare) peuvent traiter des données en dehors
-              de l'Union européenne / EEE, notamment aux États-Unis. Ces transferts sont encadrés par des
+              Certains prestataires (Google, Apple, MongoDB ou Cloudflare) peuvent traiter des données en dehors
+              de l'Union européenne / EEE, notamment aux États-Unis. Région de notre base MongoDB Atlas :
+              [À COMPLÉTER]. Ces transferts sont encadrés par des
               garanties appropriées : clauses contractuelles types de la Commission européenne et, le cas échéant,
               le cadre de protection des données UE–États-Unis (EU–US Data Privacy Framework).
               <br><br>
-              <strong>L'assistant, le diagnostic de plante et les rapports de plantage sont traités dans l'Union
-              européenne</strong> — respectivement par Mistral AI et Sentry — et ne font l'objet d'aucun transfert
-              hors UE.
+              <strong>L'assistant et le diagnostic de plante sont traités dans l'Union européenne</strong> par
+              Mistral AI, et nos <strong>rapports de plantage sont stockés dans l'Union</strong> par Sentry. Deux
+              nuances : tous les échanges entre l'app et notre serveur, photos et messages compris, passent
+              chiffrés par le réseau de Cloudflare, société américaine, qui peut les acheminer par des serveurs
+              hors de l'Union ; et Sentry est lui-même une société américaine. Ces deux prestataires sont
+              couverts par les garanties ci-dessus.
             </p>
             <p lang="en">
-              Some providers (Google Firebase, Apple, MongoDB or Cloudflare) may process data outside the EU/EEA, including
-              in the United States. Such transfers are covered by appropriate safeguards: the European Commission's
+              Some providers (Google, Apple, MongoDB or Cloudflare) may process data outside the EU/EEA, including
+              in the United States. Region of our MongoDB Atlas database: [À COMPLÉTER]. Such transfers are covered by appropriate safeguards: the European Commission's
               Standard Contractual Clauses and, where applicable, the EU–US Data Privacy Framework.
               <br><br>
-              <strong>The assistant, plant diagnosis and crash reports are processed within the European
-              Union</strong> — by Mistral AI and Sentry respectively — and involve no transfer outside the EU.
+              <strong>The assistant and plant diagnosis are processed within the European Union</strong> by
+              Mistral AI, and our <strong>crash reports are stored within the Union</strong> by Sentry. Two
+              caveats: all exchanges between the app and our server, photos and messages included, pass,
+              encrypted, through the network of Cloudflare, a US company, which may route them through servers
+              outside the Union; and Sentry itself is a US company. Both providers are covered by the
+              safeguards above.
             </p>
           </div>
 
@@ -488,14 +522,14 @@
               <li><strong>Compte, profil, jardins :</strong> conservés tant que votre compte existe. Ils sont supprimés lorsque vous supprimez votre compte.</li>
               <li><strong>Consentements :</strong> conservés jusqu'à 3 ans après la fin du consentement, comme preuve (recommandation CNIL).</li>
               <li><strong>Assistant et diagnostic :</strong> Arbore ne conserve pas vos messages ou photos dans sa base de données ; l'historique affiché reste local sur votre appareil.</li>
-              <li><strong>Journaux serveur :</strong> conservés sur une courte durée à des fins de sécurité.</li>
+              <li><strong>Journaux serveur :</strong> 30 jours, avec des adresses IP tronquées, puis effacés automatiquement.</li>
               <li><strong>Inscriptions depuis le site :</strong> jusqu'à votre désinscription, et au plus 3 ans après notre dernier échange (recommandation CNIL).</li>
             </ul>
             <ul class="legal-block" style="border:none;background:transparent;padding:0" lang="en">
               <li><strong>Account, profile, gardens:</strong> kept while your account exists. Deleted when you delete your account.</li>
               <li><strong>Consents:</strong> kept up to 3 years after the consent ends, as proof (CNIL guidance).</li>
               <li><strong>Assistant and diagnosis:</strong> Arbore does not keep your messages or photos in its database; the displayed history remains local to your device.</li>
-              <li><strong>Server logs:</strong> kept for a short period for security purposes.</li>
+              <li><strong>Server logs:</strong> 30 days, with truncated IP addresses, then deleted automatically.</li>
               <li><strong>Website sign-ups:</strong> until you unsubscribe, and at most 3 years after our last exchange (CNIL guidance).</li>
             </ul>
           </div>
