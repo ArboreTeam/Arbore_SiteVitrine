@@ -1,5 +1,5 @@
 Arbore — Politique de confidentialité
-Dernière mise à jour : 9 septembre 2026 — version 2.4
+Dernière mise à jour : 21 décembre 2026 — version 2.6
 
 Version en ligne : https://arbore.app/privacy (FR / EN)
 
@@ -9,89 +9,172 @@ avec quels prestataires, combien de temps nous les conservons et quels droits
 vous avez au titre du RGPD.
 
 1. Responsable du traitement
-- Arbore est une application éditée par l'équipe Arbore, projet étudiant
-  développé dans le cadre de la scolarité à Epitech.
-- L'application est gratuite à ce jour et peut être distribuée via Apple
-  TestFlight ou l'App Store.
-- Contact : support@arbore.app
+Arbore est une application mobile éditée par l'équipe Arbore, un projet
+étudiant développé dans le cadre de la scolarité à Epitech. L'application est
+gratuite à ce jour et peut être distribuée via Apple TestFlight ou l'App Store.
+Pour toute question relative à vos données, vous pouvez nous écrire à
+support@arbore.app.
+
+Version 2.6. Ce site permet désormais de laisser votre adresse e-mail pour
+recevoir des nouvelles d'Arbore. Ce que nous en gardons, pourquoi et combien de
+temps est décrit aux sections 2, 3 et 6.
+
+Version 2.5. L'assistant et le diagnostic de plante ne passent plus par Google
+(Gemini) mais par Mistral AI, hébergé dans l'Union européenne. Vos photos et
+messages ne quittent donc plus l'Union pour ces deux fonctionnalités, et ne
+servent à entraîner aucun modèle. Un réglage « Diagnostic et assistant par IA »
+permet désormais de désactiver ces envois : le diagnostic s'effectue alors
+entièrement sur votre appareil.
 
 2. Données que nous traitons
-- Compte et identité : adresse e-mail, nom, identifiant Firebase (UID), date de
-  création, fournisseur de connexion et photo de profil facultative.
-- Jardins et RA : plantes sélectionnées, positions 3D, type et dimensions de
-  l'espace, exposition, orientation, ville ou position approximative arrondie,
-  réponses environnementales et contraintes de sécurité du foyer.
-- Assistant et diagnostic : messages et photos que l'utilisateur choisit
-  d'envoyer à Google Gemini.
-- Consentements : type, version, date serveur et informations techniques
-  limitées conservées comme preuve.
-- Journaux : journaux serveur standards.
-- Rapports de plantage : transmis à Sentry, anonymes par défaut — pile d'appel,
-  version de l'application et modèle d'appareil, sans aucun identifiant (ni
-  compte, ni identifiant d'installation, ni adresse IP). Si l'utilisateur active
-  « Rattacher les diagnostics à mon compte », son identifiant Firebase y est
-  ajouté, ainsi que la structure de l'écran et les appels réseau.
 
-Restent uniquement sur l'appareil : le flux caméra et LiDAR brut, les capteurs
-de mouvement, les cartes spatiales ARKit (WorldMap), l'accès au calendrier et
-les données biométriques gérées par iOS. Une photo n'est envoyée que si
-l'utilisateur l'ajoute volontairement à l'assistant ou au diagnostic.
+Compte et identité
+- Adresse e-mail, nom (ou pseudo affiché), identifiant Firebase (UID), date de
+  création du compte.
+- Fournisseur de connexion utilisé : e-mail/mot de passe, Google ou « Se
+  connecter avec Apple ».
+- Photo de profil, uniquement si vous en choisissez une.
+
+Contenu de jardin et RA
+- Plantes sélectionnées, positions et disposition 3D de vos jardins.
+- Type et dimensions de l'espace, exposition et orientation obtenues pendant le
+  scan.
+- Ville ou position approximative arrondie, enregistrée séparément pour chaque
+  jardin si vous l'autorisez.
+- Réponses aux questions environnementales et contraintes de sécurité du foyer
+  (animaux ou jeunes enfants).
+
+Consentements (RGPD)
+- Le détail des consentements que vous accordez ou retirez (type, version,
+  date).
+- Des métadonnées techniques (adresse IP, agent utilisateur) conservées comme
+  preuve de consentement.
+
+Assistant, diagnostic et journaux
+- Messages et photos que vous choisissez d'envoyer à l'assistant ou au
+  diagnostic de plante.
+- Journaux serveur standards (adresse IP, horodatage, requête) à des fins de
+  sécurité et de débogage.
+- Rapports de plantage transmis à Sentry, anonymes par défaut : pile d'appel,
+  version de l'application et modèle d'appareil, sans aucun identifiant — ni
+  compte, ni identifiant d'installation, ni adresse IP.
+- Si vous activez « Rattacher les diagnostics à mon compte » : votre
+  identifiant Firebase est ajouté à ces rapports, ainsi que la structure de
+  l'écran affiché et les appels réseau.
+
+Inscription depuis ce site
+- L'adresse e-mail que vous saisissez dans le formulaire « Nouvelles
+  d'Arbore ».
+- L'endroit du site d'où vient l'inscription, la version du texte que vous avez
+  accepté et la date.
+- Rien d'autre : ni nom, ni adresse IP, ni navigateur ne sont enregistrés avec
+  l'inscription.
+
+Traité uniquement sur votre appareil, jamais envoyé à nos serveurs : le flux
+caméra et le scanner LiDAR (placement en réalité augmentée et détection du sol),
+les capteurs de mouvement (suivi RA), les cartes spatiales ARKit (WorldMap)
+conservées localement pour réafficher un jardin, l'accès au calendrier (rappels
+d'arrosage) et Face ID (connexion plus rapide, gérée par iOS — nous ne recevons
+aucune donnée biométrique). Une photo n'est envoyée que si vous l'ajoutez
+volontairement à l'assistant ou au diagnostic.
 
 3. Finalités et bases légales
-- Fournir le compte, sauvegarder et réafficher les jardins : exécution du contrat.
-- Adapter les plantes aux données du jardin : exécution du contrat.
-- Répondre aux demandes d'assistant ou de diagnostic : exécution du contrat et
-  consentement lorsque l'utilisateur transmet une photo.
-- Sécurité, prévention des abus et amélioration : intérêt légitime.
-- Caméra, photos, localisation, calendrier et notifications : consentement.
-- Rapports de plantage anonymes : hors champ du RGPD, ces rapports ne permettant
-  pas d'identifier une personne (considérant 26). Leur rattachement au compte
-  relève, lui, du consentement.
-- Preuve des consentements : obligation légale et responsabilité.
+Conformément à l'article 6 du RGPD, chaque traitement repose sur une base
+légale :
+- Créer et gérer votre compte, vous connecter, sauvegarder et réafficher vos
+  jardins : exécution du contrat (art. 6.1.b).
+- Adapter les plantes à votre espace à partir des données du jardin : exécution
+  du contrat (art. 6.1.b).
+- Répondre à une demande d'assistant ou de diagnostic IA lorsque vous envoyez un
+  message ou une photo : exécution du contrat (art. 6.1.b) — vous déclenchez
+  chaque envoi.
+- Sécurité, prévention des abus, débogage, amélioration du service : intérêt
+  légitime (art. 6.1.f).
+- Rapports de plantage anonymes : hors champ du RGPD, ces rapports ne
+  permettant pas de vous identifier (considérant 26).
+- Rattacher les diagnostics à votre compte : consentement facultatif, désactivé
+  par défaut (art. 6.1.a).
+- Accès caméra, photos, localisation, calendrier, notifications : consentement
+  via les autorisations iOS (art. 6.1.a).
+- Conserver la preuve des consentements : obligation légale / responsabilité
+  (art. 6.1.c et 7.1).
+- Vous écrire des nouvelles d'Arbore (nouvelles versions, appels à testeurs) si
+  vous vous inscrivez sur ce site : consentement (art. 6.1.a), retirable à tout
+  moment.
 
 4. Destinataires et sous-traitants
-Nous ne vendons jamais les données et ne les utilisons ni pour la publicité ni
-pour le suivi entre applications.
+Nous ne vendons jamais vos données et ne les utilisons pas à des fins
+publicitaires ni de suivi entre applications. Pour fournir le service, nous
+faisons appel aux prestataires suivants :
+- Google Firebase Authentication : authentification et gestion des comptes ;
+- Mistral AI (hébergé dans l'UE) : traitement des messages et photos envoyés à
+  l'assistant ou au diagnostic. Ces contenus ne servent pas à entraîner de
+  modèle ;
+- Apple (Se connecter avec Apple) : authentification, si vous la choisissez ;
+- MongoDB Atlas : hébergement de la base de données (compte, jardins,
+  consentements, inscriptions du site) ;
+- notre serveur API et Cloudflare : hébergement et diffusion sécurisée (TLS,
+  CDN) ;
+- Sentry (résidence UE) : rapports de plantage — anonymes par défaut, rattachés
+  à votre compte si vous l'activez ;
+- GitHub Pages : hébergement de ce site web ;
+- Cloudflare Web Analytics : mesure d'audience de ce site web, sans cookie ni
+  traceur (aucune donnée personnelle stockée).
 
-Prestataires :
-- Firebase et Apple : authentification ;
-- Google Gemini : assistant et diagnostic demandés par l'utilisateur ;
-- MongoDB Atlas : compte, jardins et consentements ;
-- serveur API et Cloudflare : hébergement et diffusion sécurisée ;
-- Unsplash : images illustratives de plantes ;
-- Mistral et OpenAI : génération interne de fiches botaniques à partir d'un nom
-  de plante, sans compte utilisateur ni contenu de jardin ;
-- Sentry (résidence UE) : rapports de plantage, anonymes par défaut et
-  rattachés au compte si l'utilisateur l'active ;
-- GitHub Pages et Cloudflare Web Analytics : hébergement et mesure agrégée de ce
-  site, sans cookie publicitaire.
+Mesure d'audience du site web. Ce site utilise Cloudflare Web Analytics, une
+solution respectueuse de la vie privée qui comptabilise les visites de façon
+agrégée sans cookie, sans traceur publicitaire et sans stocker votre adresse
+IP. Aucune donnée ne permet de vous identifier ; aucun bandeau de consentement
+n'est donc requis. Cette mesure concerne uniquement le site web et est
+distincte de l'application.
 
 5. Transferts internationaux
-Certains prestataires peuvent traiter des données hors UE/EEE. Ces transferts
-sont encadrés par des garanties appropriées, notamment les clauses
-contractuelles types et, le cas échéant, le cadre UE–États-Unis.
+Certains prestataires (Google Firebase, Apple, MongoDB ou Cloudflare) peuvent
+traiter des données en dehors de l'Union européenne / EEE, notamment aux
+États-Unis. Ces transferts sont encadrés par des garanties appropriées :
+clauses contractuelles types de la Commission européenne et, le cas échéant, le
+cadre de protection des données UE–États-Unis (EU–US Data Privacy Framework).
+L'assistant, le diagnostic de plante et les rapports de plantage sont traités
+dans l'Union européenne — respectivement par Mistral AI et Sentry — et ne font
+l'objet d'aucun transfert hors UE.
 
 6. Durées de conservation
-- Compte, profil et jardins : tant que le compte existe.
-- Consentements : jusqu'à 3 ans après la fin du consentement comme preuve.
-- Assistant et diagnostic : Arbore ne conserve pas les messages ou photos dans
-  sa base ; l'historique affiché reste local sur l'appareil.
-- Journaux serveur : courte durée à des fins de sécurité.
+- Compte, profil, jardins : conservés tant que votre compte existe. Ils sont
+  supprimés lorsque vous supprimez votre compte.
+- Consentements : conservés jusqu'à 3 ans après la fin du consentement, comme
+  preuve (recommandation CNIL).
+- Assistant et diagnostic : Arbore ne conserve pas vos messages ou photos dans
+  sa base de données ; l'historique affiché reste local sur votre appareil.
+- Journaux serveur : conservés sur une courte durée à des fins de sécurité.
+- Inscriptions depuis le site : jusqu'à votre désinscription, et au plus 3 ans
+  après notre dernier échange (recommandation CNIL).
 
 7. Vos droits
-Vous disposez des droits d'accès, rectification, effacement, limitation,
-portabilité, opposition et retrait du consentement. La suppression depuis
-l'application efface le compte Firebase, le profil, les jardins, les
-consentements, l'historique local de l'assistant et les anciens contenus
-partagés associés.
+Vous disposez des droits d'accès, de rectification, d'effacement, de
+limitation, de portabilité et d'opposition (articles 15 à 22 du RGPD), ainsi
+que du droit de retirer votre consentement à tout moment.
 
-Exercice des droits : support@arbore.app
-Réclamation : CNIL (cnil.fr) ou autorité de contrôle locale.
+En libre-service dans l'app
+- Modifier votre profil (nom, photo).
+- Gérer vos consentements dans les réglages de confidentialité.
+- Supprimer votre compte : la suppression efface le compte Firebase, le profil,
+  les jardins, les consentements, l'historique local de l'assistant et les
+  anciens contenus partagés associés.
+
+Nous contacter / réclamation
+- Pour exercer vos droits : support@arbore.app.
+- Pour vous désinscrire des nouvelles d'Arbore : écrivez à la même adresse, ou
+  répondez à l'un de nos messages. Votre adresse est alors supprimée.
+- Vous pouvez introduire une réclamation auprès de la CNIL (cnil.fr) ou de
+  votre autorité de contrôle locale.
 
 8. Sécurité
-Les échanges utilisent HTTPS/TLS. Les mots de passe sont gérés par Firebase et
-ne sont jamais stockés par Arbore. L'accès aux systèmes est limité aux membres
-autorisés.
+- Chiffrement en transit (HTTPS/TLS) pour tous les échanges avec nos serveurs.
+- Accès restreint aux seuls membres autorisés de l'équipe.
+- Les mots de passe sont gérés par Firebase Authentication : nous ne les
+  stockons jamais.
+- Protégez votre appareil (code, Face ID / Touch ID) pour sécuriser votre
+  accès.
 
 9. Mineurs
 Arbore n'est pas conçue spécifiquement pour les enfants. Si un utilisateur n'a
@@ -103,8 +186,10 @@ consentement. Si nous apprenons qu'un mineur a fourni des données sans
 l'autorisation requise, nous prendrons les mesures nécessaires, notamment leur
 suppression.
 
-10. Modifications
-La version et la date figurent en haut du document. Toute modification
-importante sera indiquée dans l'application.
+10. Modifications de cette politique
+Nous pouvons mettre à jour cette politique pour refléter l'évolution de
+l'application et de nos obligations légales. La version et la date figurent en
+haut du document ; toute modification importante sera signalée dans
+l'application.
 
 Contact : support@arbore.app
