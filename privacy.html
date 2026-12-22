@@ -434,8 +434,8 @@
               <tbody>
                 <tr><td><strong>Google Firebase Authentication</strong></td><td>Authentification et gestion des comptes</td></tr>
                 <tr><td><strong>Google</strong> et <strong>Apple</strong> (services de connexion)</td><td>« Continuer avec Google » et « Se connecter avec Apple », si vous les choisissez : ils vous identifient et nous transmettent votre e-mail et votre nom</td></tr>
-                <tr><td><strong>Mistral AI</strong> (hébergé dans l'UE)</td><td>Traitement des messages et photos envoyés à l'assistant ou au diagnostic. Entraînement de modèles : [À COMPLÉTER : réglage Mistral]. Durée de conservation chez Mistral : [À COMPLÉTER].</td></tr>
-                <tr><td><strong>MongoDB Atlas</strong> (région : [À COMPLÉTER])</td><td>Hébergement de la base de données (compte, jardins, consentements, inscriptions du site)</td></tr>
+                <tr><td><strong>Mistral AI</strong> (hébergé dans l'UE)</td><td>Traitement des messages et photos envoyés à l'assistant ou au diagnostic. Entraînement de modèles : désactivé dans notre console Mistral, comme les modèles expérimentaux (Labs). Conservation chez Mistral : le temps de produire la réponse, puis 30 jours glissants pour détecter les abus, selon la <a href="https://legal.mistral.ai/terms/privacy-policy">politique de confidentialité de Mistral AI</a> (version du 3 septembre 2026).</td></tr>
+                <tr><td><strong>MongoDB Atlas</strong> (AWS Paris, région eu-west-3, répliqué sur 3 nœuds)</td><td>Hébergement de la base de données (compte, jardins, consentements, inscriptions du site)</td></tr>
                 <tr><td><strong>OVHcloud</strong> (Gravelines, France)</td><td>Hébergement de notre serveur API, des fichiers qu'il sert et de ses journaux</td></tr>
                 <tr><td><strong>Cloudflare</strong> (société américaine)</td><td>Nom de domaine, chiffrement (TLS) et protection du trafic : tous les échanges entre l'app et notre serveur, photos et messages compris, passent par son réseau, chiffrés</td></tr>
                 <tr><td><strong>Sentry</strong> (société américaine, données stockées dans l'UE)</td><td>Rapports de plantage — anonymes par défaut, rattachés à votre compte si vous l'activez</td></tr>
@@ -452,8 +452,8 @@
               <tbody>
                 <tr><td><strong>Google Firebase Authentication</strong></td><td>Authentication and account management</td></tr>
                 <tr><td><strong>Google</strong> and <strong>Apple</strong> (sign-in services)</td><td>“Continue with Google” and “Sign in with Apple”, if you choose them: they identify you and send us your email and name</td></tr>
-                <tr><td><strong>Mistral AI</strong> (hosted in the EU)</td><td>Processing messages and photos submitted to the assistant or diagnosis. Model training: [À COMPLÉTER: Mistral setting]. Retention at Mistral: [À COMPLÉTER].</td></tr>
-                <tr><td><strong>MongoDB Atlas</strong> (region: [À COMPLÉTER])</td><td>Database hosting (account, gardens, consents, website sign-ups)</td></tr>
+                <tr><td><strong>Mistral AI</strong> (hosted in the EU)</td><td>Processing messages and photos submitted to the assistant or diagnosis. Model training: turned off in our Mistral console, as are experimental (Labs) models. Retention at Mistral: for the time needed to produce the response, then 30 rolling days for abuse monitoring, per <a href="https://legal.mistral.ai/terms/privacy-policy">Mistral AI's privacy policy</a> (version of 3 September 2026).</td></tr>
+                <tr><td><strong>MongoDB Atlas</strong> (AWS Paris, eu-west-3 region, replicated on 3 nodes)</td><td>Database hosting (account, gardens, consents, website sign-ups)</td></tr>
                 <tr><td><strong>OVHcloud</strong> (Gravelines, France)</td><td>Hosting our API server, the files it serves and its logs</td></tr>
                 <tr><td><strong>Cloudflare</strong> (US company)</td><td>Domain name, encryption (TLS) and traffic protection: all exchanges between the app and our server, photos and messages included, go through its network, encrypted</td></tr>
                 <tr><td><strong>Sentry</strong> (US company, data stored in the EU)</td><td>Crash reports — anonymous by default, linked to your account if you enable it</td></tr>
@@ -488,9 +488,10 @@
           <div class="legal-section">
             <h2><span lang="fr">5. Transferts internationaux</span><span lang="en">5. International transfers</span></h2>
             <p lang="fr">
-              Certains prestataires (Google, Apple, MongoDB ou Cloudflare) peuvent traiter des données en dehors
-              de l'Union européenne / EEE, notamment aux États-Unis. Région de notre base MongoDB Atlas :
-              [À COMPLÉTER]. Ces transferts sont encadrés par des
+              Certains prestataires (Google, Apple ou Cloudflare) peuvent traiter des données en dehors
+              de l'Union européenne / EEE, notamment aux États-Unis. Notre base de données MongoDB Atlas, elle,
+              est hébergée à Paris (AWS, région eu-west-3) et répliquée sur 3 nœuds : elle ne quitte pas
+              l'Union. Ces transferts sont encadrés par des
               garanties appropriées : clauses contractuelles types de la Commission européenne et, le cas échéant,
               le cadre de protection des données UE–États-Unis (EU–US Data Privacy Framework).
               <br><br>
@@ -502,8 +503,9 @@
               couverts par les garanties ci-dessus.
             </p>
             <p lang="en">
-              Some providers (Google, Apple, MongoDB or Cloudflare) may process data outside the EU/EEA, including
-              in the United States. Region of our MongoDB Atlas database: [À COMPLÉTER]. Such transfers are covered by appropriate safeguards: the European Commission's
+              Some providers (Google, Apple or Cloudflare) may process data outside the EU/EEA, including
+              in the United States. Our MongoDB Atlas database, however, is hosted in Paris (AWS, eu-west-3
+              region) and replicated on 3 nodes: it does not leave the Union. Such transfers are covered by appropriate safeguards: the European Commission's
               Standard Contractual Clauses and, where applicable, the EU–US Data Privacy Framework.
               <br><br>
               <strong>The assistant and plant diagnosis are processed within the European Union</strong> by

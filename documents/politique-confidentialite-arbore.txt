@@ -119,9 +119,13 @@ faisons appel aux prestataires suivants :
   connecter avec Apple », si vous les choisissez ; ils vous identifient et nous
   transmettent votre e-mail et votre nom ;
 - Mistral AI (hébergé dans l'UE) : traitement des messages et photos envoyés à
-  l'assistant ou au diagnostic. Entraînement de modèles : [À COMPLÉTER : réglage
-  Mistral]. Durée de conservation chez Mistral : [À COMPLÉTER] ;
-- MongoDB Atlas (région : [À COMPLÉTER]) : hébergement de la base de données
+  l'assistant ou au diagnostic. Entraînement de modèles : désactivé dans notre
+  console Mistral, comme les modèles expérimentaux (Labs). Conservation chez
+  Mistral : le temps de produire la réponse, puis 30 jours glissants pour
+  détecter les abus, selon la politique de confidentialité de Mistral AI
+  (https://legal.mistral.ai/terms/privacy-policy, version du 3 septembre 2026) ;
+- MongoDB Atlas (AWS Paris, région eu-west-3, répliqué sur 3 nœuds) :
+  hébergement de la base de données
   (compte, jardins, consentements, inscriptions du site) ;
 - OVHcloud (Gravelines, France) : hébergement de notre serveur API, des fichiers
   qu'il sert et de ses journaux ;
@@ -151,10 +155,11 @@ n'est donc requis. Cette mesure concerne uniquement le site web et est
 distincte de l'application.
 
 5. Transferts internationaux
-Certains prestataires (Google, Apple, MongoDB ou Cloudflare) peuvent traiter des
-données en dehors de l'Union européenne / EEE, notamment aux États-Unis. Région
-de notre base MongoDB Atlas : [À COMPLÉTER]. Ces transferts sont encadrés par
-des garanties appropriées : clauses contractuelles types de la Commission
+Certains prestataires (Google, Apple ou Cloudflare) peuvent traiter des données
+en dehors de l'Union européenne / EEE, notamment aux États-Unis. Notre base de
+données MongoDB Atlas, elle, est hébergée à Paris (AWS, région eu-west-3) et
+répliquée sur 3 nœuds : elle ne quitte pas l'Union. Ces transferts sont encadrés
+par des garanties appropriées : clauses contractuelles types de la Commission
 européenne et, le cas échéant, le cadre de protection des données UE–États-Unis
 (EU–US Data Privacy Framework).
 L'assistant et le diagnostic de plante sont traités dans l'Union européenne par
