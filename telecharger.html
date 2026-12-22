@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Télécharger Arbore — Arbore</title>
+  <meta name="description" content="Redirection vers la fiche d'Arbore sur l'App Store." />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#123d2a" />
+  <link rel="canonical" href="https://www.arbore.app/telecharger" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://www.arbore.app/favicon.png" />
+  <link rel="shortcut icon" href="https://www.arbore.app/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://www.arbore.app/assets/apple-touch-icon.png" />
+  <!--
+    Mesure du passage du site vers l'App Store : chaque bouton « App Store »
+    du site mène ici. Cloudflare Web Analytics compte la vue de cette page,
+    ce qui donne visites → clics sans dépendre d'Apple. La page part ensuite
+    vers l'App Store avec le jeton de campagne ct=site.
+    Sans JavaScript, la redirection passe par la balise meta ci-dessous, et le
+    lien reste visible ; la vue n'est alors pas comptée.
+  -->
+  <noscript>
+    <meta http-equiv="refresh" content="0; url=https://apps.apple.com/fr/app/arbore/id6762100087?pt=127650825&amp;ct=site&amp;mt=8" />
+  </noscript>
+  <style>
+    :root { --forest: #123d2a; --green: #2f8f46; --paper: #fffdf8; --text: #173326; --muted: #65756d; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      background: var(--paper); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      padding: 24px; text-align: center;
+    }
+    main { max-width: 26rem; }
+    h1 { font-size: 1.5rem; margin: 0 0 .75rem; color: var(--forest); }
+    p { color: var(--muted); line-height: 1.5; margin: 0 0 1.5rem; }
+    a.bouton {
+      display: inline-block; padding: .9rem 1.5rem; border-radius: 999px;
+      background: var(--forest); color: #fff; text-decoration: none; font-weight: 600;
+      min-height: 44px;
+    }
+    a.bouton:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Direction l'App Store…</h1>
+    <p>Si rien ne se passe, touchez le bouton ci-dessous.</p>
+    <a class="bouton" id="lien-app-store" href="https://apps.apple.com/fr/app/arbore/id6762100087?pt=127650825&amp;ct=site&amp;mt=8">Ouvrir Arbore sur l’App Store</a>
+  </main>
+
+  <!-- Cloudflare Web Analytics : même jeton que le reste du site. -->
+  <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6eebdc6e74884f5299e6fb8c3ee707c4"}'></script>
+  <script>
+    (function () {
+      var cible = document.getElementById("lien-app-store").href;
+      var parti = false;
+      function partir() {
+        if (parti) return;
+        parti = true;
+        // replace : le bouton « Retour » ramène au site, pas sur cette page.
+        window.location.replace(cible);
+      }
+      // Le script de Cloudflare compte la vue une fois la page chargée : on
+      // part juste après, pour ne pas couper son envoi.
+      window.addEventListener("load", function () { setTimeout(partir, 500); });
+      // S'il est bloqué ou lent, on part quand même.
+      setTimeout(partir, 3000);
+    })();
+  </script>
+</body>
+</html>
