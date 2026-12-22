@@ -1,5 +1,5 @@
 Arbore — Politique de confidentialité
-Dernière mise à jour : 21 décembre 2026 — version 2.6
+Dernière mise à jour : 21 décembre 2026 — version 2.7
 
 Version en ligne : https://arbore.app/privacy (FR / EN)
 
@@ -15,16 +15,23 @@ gratuite à ce jour et peut être distribuée via Apple TestFlight ou l'App Stor
 Pour toute question relative à vos données, vous pouvez nous écrire à
 support@arbore.app.
 
+Version 2.7. Nous nommons tous nos prestataires, dont l'hébergeur de notre
+serveur (OVHcloud, en France) et les services publics utilisés pour le climat de
+votre jardin. Nous précisons ce qui transite par des sociétés américaines
+(section 5), la durée de conservation des journaux du serveur (30 jours) et le
+fait que votre adresse IP n'est jamais conservée comme preuve de consentement.
+Ce site n'utilise plus Google Fonts : ses polices sont hébergées avec lui.
+
 Version 2.6. Ce site permet désormais de laisser votre adresse e-mail pour
 recevoir des nouvelles d'Arbore. Ce que nous en gardons, pourquoi et combien de
 temps est décrit aux sections 2, 3 et 6.
 
 Version 2.5. L'assistant et le diagnostic de plante ne passent plus par Google
 (Gemini) mais par Mistral AI, hébergé dans l'Union européenne. Vos photos et
-messages ne quittent donc plus l'Union pour ces deux fonctionnalités, et ne
-servent à entraîner aucun modèle. Un réglage « Diagnostic et assistant par IA »
-permet désormais de désactiver ces envois : le diagnostic s'effectue alors
-entièrement sur votre appareil.
+messages sont donc analysés dans l'Union pour ces deux fonctionnalités (ils
+transitent chiffrés par Cloudflare, voir section 5). Un réglage « Diagnostic et
+assistant par IA » permet désormais de désactiver ces envois : le diagnostic
+s'effectue alors entièrement sur votre appareil.
 
 2. Données que nous traitons
 
@@ -47,14 +54,15 @@ Contenu de jardin et RA
 Consentements (RGPD)
 - Le détail des consentements que vous accordez ou retirez (type, version,
   date).
-- Des métadonnées techniques (adresse IP, agent utilisateur) conservées comme
-  preuve de consentement.
+- L'agent utilisateur de l'appareil (type d'application et de système), conservé
+  comme preuve de consentement. Votre adresse IP n'est jamais conservée avec un
+  consentement.
 
 Assistant, diagnostic et journaux
 - Messages et photos que vous choisissez d'envoyer à l'assistant ou au
   diagnostic de plante.
-- Journaux serveur standards (adresse IP, horodatage, requête) à des fins de
-  sécurité et de débogage.
+- Journaux serveur (adresse IP tronquée, horodatage, requête) à des fins de
+  sécurité et de débogage, conservés 30 jours.
 - Rapports de plantage transmis à Sentry, anonymes par défaut : pile d'appel,
   version de l'application et modèle d'appareil, sans aucun identifiant — ni
   compte, ni identifiant d'installation, ni adresse IP.
@@ -107,16 +115,34 @@ Nous ne vendons jamais vos données et ne les utilisons pas à des fins
 publicitaires ni de suivi entre applications. Pour fournir le service, nous
 faisons appel aux prestataires suivants :
 - Google Firebase Authentication : authentification et gestion des comptes ;
+- Google et Apple (services de connexion) : « Continuer avec Google » et « Se
+  connecter avec Apple », si vous les choisissez ; ils vous identifient et nous
+  transmettent votre e-mail et votre nom ;
 - Mistral AI (hébergé dans l'UE) : traitement des messages et photos envoyés à
-  l'assistant ou au diagnostic. Ces contenus ne servent pas à entraîner de
-  modèle ;
-- Apple (Se connecter avec Apple) : authentification, si vous la choisissez ;
-- MongoDB Atlas : hébergement de la base de données (compte, jardins,
-  consentements, inscriptions du site) ;
-- notre serveur API et Cloudflare : hébergement et diffusion sécurisée (TLS,
-  CDN) ;
-- Sentry (résidence UE) : rapports de plantage — anonymes par défaut, rattachés
-  à votre compte si vous l'activez ;
+  l'assistant ou au diagnostic. Entraînement de modèles : désactivé dans notre
+  console Mistral, comme les modèles expérimentaux (Labs). Conservation chez
+  Mistral : le temps de produire la réponse, puis 30 jours glissants pour
+  détecter les abus, selon la politique de confidentialité de Mistral AI
+  (https://legal.mistral.ai/terms/privacy-policy, version du 3 septembre 2026) ;
+- MongoDB Atlas (AWS Paris, région eu-west-3, répliqué sur 3 nœuds) :
+  hébergement de la base de données
+  (compte, jardins, consentements, inscriptions du site) ;
+- OVHcloud (Gravelines, France) : hébergement de notre serveur API, des fichiers
+  qu'il sert et de ses journaux ;
+- Cloudflare (société américaine) : nom de domaine, chiffrement (TLS) et
+  protection du trafic ; tous les échanges entre l'app et notre serveur, photos
+  et messages compris, passent par son réseau, chiffrés ;
+- Sentry (société américaine, données stockées dans l'UE) : rapports de plantage
+  — anonymes par défaut, rattachés à votre compte si vous l'activez ;
+- geo.api.gouv.fr (État français) : retrouver la commune et le département d'un
+  jardin, à partir du nom de ville ou de la position arrondie (environ 1 km), si
+  vous localisez le jardin ;
+- Météo-France (API publique) : données climatiques du département ; seul le
+  numéro de département est transmis ;
+- Apple (Plans, géocodage) : recherche d'adresse et conversion d'une position en
+  nom de ville, faites par iOS quand vous localisez un jardin ;
+- Apple (iCloud Mail) : réception des e-mails envoyés à support@arbore.app
+  (demandes d'aide, exercice de vos droits, désinscriptions) ;
 - GitHub Pages : hébergement de ce site web ;
 - Cloudflare Web Analytics : mesure d'audience de ce site web, sans cookie ni
   traceur (aucune donnée personnelle stockée).
@@ -129,14 +155,20 @@ n'est donc requis. Cette mesure concerne uniquement le site web et est
 distincte de l'application.
 
 5. Transferts internationaux
-Certains prestataires (Google Firebase, Apple, MongoDB ou Cloudflare) peuvent
-traiter des données en dehors de l'Union européenne / EEE, notamment aux
-États-Unis. Ces transferts sont encadrés par des garanties appropriées :
-clauses contractuelles types de la Commission européenne et, le cas échéant, le
-cadre de protection des données UE–États-Unis (EU–US Data Privacy Framework).
-L'assistant, le diagnostic de plante et les rapports de plantage sont traités
-dans l'Union européenne — respectivement par Mistral AI et Sentry — et ne font
-l'objet d'aucun transfert hors UE.
+Certains prestataires (Google, Apple ou Cloudflare) peuvent traiter des données
+en dehors de l'Union européenne / EEE, notamment aux États-Unis. Notre base de
+données MongoDB Atlas, elle, est hébergée à Paris (AWS, région eu-west-3) et
+répliquée sur 3 nœuds : elle ne quitte pas l'Union. Ces transferts sont encadrés
+par des garanties appropriées : clauses contractuelles types de la Commission
+européenne et, le cas échéant, le cadre de protection des données UE–États-Unis
+(EU–US Data Privacy Framework).
+L'assistant et le diagnostic de plante sont traités dans l'Union européenne par
+Mistral AI, et nos rapports de plantage sont stockés dans l'Union par Sentry.
+Deux nuances : tous les échanges entre l'app et notre serveur, photos et
+messages compris, passent chiffrés par le réseau de Cloudflare, société
+américaine, qui peut les acheminer par des serveurs hors de l'Union ; et Sentry
+est lui-même une société américaine. Ces deux prestataires sont couverts par les
+garanties ci-dessus.
 
 6. Durées de conservation
 - Compte, profil, jardins : conservés tant que votre compte existe. Ils sont
@@ -145,7 +177,8 @@ l'objet d'aucun transfert hors UE.
   preuve (recommandation CNIL).
 - Assistant et diagnostic : Arbore ne conserve pas vos messages ou photos dans
   sa base de données ; l'historique affiché reste local sur votre appareil.
-- Journaux serveur : conservés sur une courte durée à des fins de sécurité.
+- Journaux serveur : 30 jours, avec des adresses IP tronquées, puis effacés
+  automatiquement.
 - Inscriptions depuis le site : jusqu'à votre désinscription, et au plus 3 ans
   après notre dernier échange (recommandation CNIL).
 
