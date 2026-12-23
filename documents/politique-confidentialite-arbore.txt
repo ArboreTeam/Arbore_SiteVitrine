@@ -1,5 +1,5 @@
 Arbore — Politique de confidentialité
-Dernière mise à jour : 21 décembre 2026 — version 2.7
+Dernière mise à jour : 23 décembre 2026 — version 2.8
 
 Version en ligne : https://arbore.app/privacy (FR / EN)
 
@@ -14,6 +14,12 @@ Arbore est une application mobile éditée par l'équipe Arbore, un projet
 gratuite à ce jour et peut être distribuée via Apple TestFlight ou l'App Store.
 Pour toute question relative à vos données, vous pouvez nous écrire à
 support@arbore.app.
+
+Version 2.8. Nous décrivons l'accès invité, qui permet d'essayer l'application
+sans créer de compte, et ce qu'il advient des jardins d'un invité (sections 2
+et 6). Nous complétons la description des rapports de plantage : le parcours
+dans l'application y figure même sans votre accord, et des mesures de
+performance s'y ajoutent si vous rattachez les diagnostics à votre compte.
 
 Version 2.7. Nous nommons tous nos prestataires, dont l'hébergeur de notre
 serveur (OVHcloud, en France) et les services publics utilisés pour le climat de
@@ -38,9 +44,16 @@ s'effectue alors entièrement sur votre appareil.
 Compte et identité
 - Adresse e-mail, nom (ou pseudo affiché), identifiant Firebase (UID), date de
   création du compte.
-- Fournisseur de connexion utilisé : e-mail/mot de passe, Google ou « Se
-  connecter avec Apple ».
+- Fournisseur de connexion utilisé : e-mail/mot de passe, Google, « Se
+  connecter avec Apple », ou accès invité.
 - Photo de profil, uniquement si vous en choisissez une.
+- Accès invité (« Continuer sans compte ») : une session anonyme Firebase, sans
+  e-mail, sans nom et sans profil. Seul un identifiant Firebase est créé. Vos
+  jardins sont enregistrés sur notre serveur sous cet identifiant. Un invité ne
+  peut pas enregistrer de consentements sur le serveur. Si vous vous
+  déconnectez, ou si la session reste inactive 30 jours, vous perdez l'accès à
+  ces jardins : aucune identité ne permet de les retrouver. Créer un compte
+  depuis la session invité les conserve.
 
 Contenu de jardin et RA
 - Plantes sélectionnées, positions et disposition 3D de vos jardins.
@@ -64,11 +77,15 @@ Assistant, diagnostic et journaux
 - Journaux serveur (adresse IP tronquée, horodatage, requête) à des fins de
   sécurité et de débogage, conservés 30 jours.
 - Rapports de plantage transmis à Sentry, anonymes par défaut : pile d'appel,
-  version de l'application et modèle d'appareil, sans aucun identifiant — ni
-  compte, ni identifiant d'installation, ni adresse IP.
+  version de l'application, modèle d'appareil et parcours dans l'application
+  avant l'incident (écrans ouverts et actions, sans les appels réseau), sans
+  aucun identifiant — ni compte, ni identifiant d'installation, ni adresse IP.
+  Aucune capture d'écran n'est jamais jointe.
 - Si vous activez « Rattacher les diagnostics à mon compte » : votre
   identifiant Firebase est ajouté à ces rapports, ainsi que la structure de
-  l'écran affiché et les appels réseau.
+  l'écran affiché (dont les textes visibles), les appels réseau et des mesures
+  de performance (durée de chargement des écrans et des requêtes), relevées sur
+  environ une session sur dix.
 
 Inscription depuis ce site
 - L'adresse e-mail que vous saisissez dans le formulaire « Nouvelles
@@ -173,6 +190,11 @@ garanties ci-dessus.
 6. Durées de conservation
 - Compte, profil, jardins : conservés tant que votre compte existe. Ils sont
   supprimés lorsque vous supprimez votre compte.
+- Accès invité : Firebase supprime une session invitée après 30 jours
+  d'inactivité. Les jardins qui y étaient rattachés sont alors effacés de notre
+  serveur, au plus tard une semaine après, par une tâche hebdomadaire.
+  Un invité peut aussi supprimer ses données lui-même, depuis l'app, tant que sa
+  session est ouverte.
 - Consentements : conservés jusqu'à 3 ans après la fin du consentement, comme
   preuve (recommandation CNIL).
 - Assistant et diagnostic : Arbore ne conserve pas vos messages ou photos dans
