@@ -51,9 +51,10 @@ Compte et identité
   e-mail, sans nom et sans profil. Seul un identifiant Firebase est créé. Vos
   jardins sont enregistrés sur notre serveur sous cet identifiant. Un invité ne
   peut pas enregistrer de consentements sur le serveur. Si vous vous
-  déconnectez, ou si la session reste inactive 30 jours, vous perdez l'accès à
-  ces jardins : aucune identité ne permet de les retrouver. Créer un compte
-  depuis la session invité les conserve.
+  déconnectez, vous perdez l'accès à ces jardins : aucune identité ne permet de
+  les retrouver. Firebase supprime une session invitée environ 30 jours après
+  sa création, même si elle est utilisée. Créer un compte depuis la session
+  invité conserve les jardins.
 
 Contenu de jardin et RA
 - Plantes sélectionnées, positions et disposition 3D de vos jardins.
@@ -190,9 +191,9 @@ garanties ci-dessus.
 6. Durées de conservation
 - Compte, profil, jardins : conservés tant que votre compte existe. Ils sont
   supprimés lorsque vous supprimez votre compte.
-- Accès invité : Firebase supprime une session invitée après 30 jours
-  d'inactivité. Les jardins qui y étaient rattachés sont alors effacés de notre
-  serveur, au plus tard une semaine après, par une tâche hebdomadaire.
+- Accès invité : Firebase supprime une session invitée environ 30 jours après
+  sa création, même si elle est utilisée. Les jardins qui y étaient rattachés
+  sont alors effacés de notre serveur, au plus tard une semaine après, par une tâche hebdomadaire.
   Un invité peut aussi supprimer ses données lui-même, depuis l'app, tant que sa
   session est ouverte.
 - Consentements : conservés jusqu'à 3 ans après la fin du consentement, comme

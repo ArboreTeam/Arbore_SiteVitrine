@@ -316,13 +316,13 @@
                   <li>Adresse e-mail, nom (ou pseudo affiché), identifiant Firebase (UID), date de création du compte.</li>
                   <li>Fournisseur de connexion utilisé : e-mail/mot de passe, Google, « Se connecter avec Apple », ou accès invité.</li>
                   <li>Photo de profil, uniquement si vous en choisissez une.</li>
-                  <li><strong>Accès invité</strong> (« Continuer sans compte ») : une session anonyme Firebase, sans e-mail, sans nom et sans profil. Seul un identifiant Firebase est créé. Vos jardins sont enregistrés sur notre serveur sous cet identifiant. Un invité ne peut pas enregistrer de consentements sur le serveur. Si vous vous déconnectez, ou si la session reste inactive 30 jours, vous perdez l'accès à ces jardins : aucune identité ne permet de les retrouver. Créer un compte depuis la session invité les conserve.</li>
+                  <li><strong>Accès invité</strong> (« Continuer sans compte ») : une session anonyme Firebase, sans e-mail, sans nom et sans profil. Seul un identifiant Firebase est créé. Vos jardins sont enregistrés sur notre serveur sous cet identifiant. Un invité ne peut pas enregistrer de consentements sur le serveur. Si vous vous déconnectez, vous perdez l'accès à ces jardins : aucune identité ne permet de les retrouver. Firebase supprime une session invitée environ 30 jours après sa création, même si elle est utilisée. Créer un compte depuis la session invité conserve les jardins.</li>
                 </ul>
                 <ul lang="en">
                   <li>Email address, name (or display name), Firebase identifier (UID), account creation date.</li>
                   <li>The sign-in provider you use: email/password, Google, “Sign in with Apple”, or guest access.</li>
                   <li>A profile picture, only if you choose to add one.</li>
-                  <li><strong>Guest access</strong> (“Continue without an account”): an anonymous Firebase session, with no email, name or profile. Only a Firebase identifier is created. Your gardens are saved on our server under that identifier. A guest cannot record consents on the server. If you sign out, or if the session stays inactive for 30 days, you lose access to those gardens: no identity can recover them. Creating an account from the guest session keeps them.</li>
+                  <li><strong>Guest access</strong> (“Continue without an account”): an anonymous Firebase session, with no email, name or profile. Only a Firebase identifier is created. Your gardens are saved on our server under that identifier. A guest cannot record consents on the server. If you sign out, you lose access to those gardens: no identity can recover them. Firebase deletes a guest session about 30 days after it was created, even if it is in use. Creating an account from the guest session keeps the gardens.</li>
                 </ul>
               </section>
               <section class="legal-block">
@@ -540,7 +540,7 @@
             <h2><span lang="fr">6. Durées de conservation</span><span lang="en">6. Data retention</span></h2>
             <ul class="legal-block" style="border:none;background:transparent;padding:0" lang="fr">
               <li><strong>Compte, profil, jardins :</strong> conservés tant que votre compte existe. Ils sont supprimés lorsque vous supprimez votre compte.</li>
-              <li><strong>Accès invité :</strong> Firebase supprime une session invitée après 30 jours d'inactivité. Les jardins qui y étaient rattachés sont alors effacés de notre serveur, au plus tard une semaine après, par une tâche hebdomadaire. Un invité peut aussi supprimer ses données lui-même, depuis l'app, tant que sa session est ouverte.</li>
+              <li><strong>Accès invité :</strong> Firebase supprime une session invitée environ 30 jours après sa création, même si elle est utilisée. Les jardins qui y étaient rattachés sont alors effacés de notre serveur, au plus tard une semaine après, par une tâche hebdomadaire. Un invité peut aussi supprimer ses données lui-même, depuis l'app, tant que sa session est ouverte.</li>
               <li><strong>Consentements :</strong> conservés jusqu'à 3 ans après la fin du consentement, comme preuve (recommandation CNIL).</li>
               <li><strong>Assistant et diagnostic :</strong> Arbore ne conserve pas vos messages ou photos dans sa base de données ; l'historique affiché reste local sur votre appareil.</li>
               <li><strong>Journaux serveur :</strong> 30 jours, avec des adresses IP tronquées, puis effacés automatiquement.</li>
@@ -548,7 +548,7 @@
             </ul>
             <ul class="legal-block" style="border:none;background:transparent;padding:0" lang="en">
               <li><strong>Account, profile, gardens:</strong> kept while your account exists. Deleted when you delete your account.</li>
-              <li><strong>Guest access:</strong> Firebase deletes a guest session after 30 days of inactivity. The gardens linked to it are then erased from our server, at most one week later, by a weekly job. A guest can also delete their data themselves, from the app, while the session is open.</li>
+              <li><strong>Guest access:</strong> Firebase deletes a guest session about 30 days after it was created, even if it is in use. The gardens linked to it are then erased from our server, at most one week later, by a weekly job. A guest can also delete their data themselves, from the app, while the session is open.</li>
               <li><strong>Consents:</strong> kept up to 3 years after the consent ends, as proof (CNIL guidance).</li>
               <li><strong>Assistant and diagnosis:</strong> Arbore does not keep your messages or photos in its database; the displayed history remains local to your device.</li>
               <li><strong>Server logs:</strong> 30 days, with truncated IP addresses, then deleted automatically.</li>
