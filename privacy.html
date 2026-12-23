@@ -218,8 +218,8 @@
           the EU General Data Protection Regulation (GDPR).
         </p>
         <span class="legal-date">
-          <span lang="fr">Dernière mise à jour : 21 décembre 2026 — version 2.7</span>
-          <span lang="en">Last updated: 21 December 2026 — version 2.7</span>
+          <span lang="fr">Dernière mise à jour : 23 décembre 2026 — version 2.8</span>
+          <span lang="en">Last updated: 23 December 2026 — version 2.8</span>
         </span>
       </div>
     </section>
@@ -245,6 +245,22 @@
               <strong>support@arbore.app</strong>.
             </p>
             <div class="callout">
+              <p lang="fr">
+                <strong>Version 2.8.</strong> Nous décrivons l'accès invité, qui permet d'essayer
+                l'application sans créer de compte, et ce qu'il advient des jardins d'un invité
+                (sections 2 et 6). Nous complétons la description des rapports de plantage : le parcours
+                dans l'application y figure même sans votre accord, et des mesures de performance s'y
+                ajoutent si vous rattachez les diagnostics à votre compte.
+              </p>
+              <p lang="en">
+                <strong>Version 2.8.</strong> We describe guest access, which lets you try the app
+                without creating an account, and what happens to a guest's gardens (sections 2 and 6). We
+                complete the description of crash reports: they include your path through the app even
+                without your agreement, and performance measurements are added if you link diagnostics to
+                your account.
+              </p>
+            </div>
+            <div class="callout" style="margin-top:12px">
               <p lang="fr">
                 <strong>Version 2.7.</strong> Nous nommons tous nos prestataires, dont l'hébergeur de notre
                 serveur (OVHcloud, en France) et les services publics utilisés pour le climat de votre jardin.
@@ -298,13 +314,15 @@
                 <h3><span lang="fr">Compte et identité</span><span lang="en">Account &amp; identity</span></h3>
                 <ul lang="fr">
                   <li>Adresse e-mail, nom (ou pseudo affiché), identifiant Firebase (UID), date de création du compte.</li>
-                  <li>Fournisseur de connexion utilisé : e-mail/mot de passe, Google ou « Se connecter avec Apple ».</li>
+                  <li>Fournisseur de connexion utilisé : e-mail/mot de passe, Google, « Se connecter avec Apple », ou accès invité.</li>
                   <li>Photo de profil, uniquement si vous en choisissez une.</li>
+                  <li><strong>Accès invité</strong> (« Continuer sans compte ») : une session anonyme Firebase, sans e-mail, sans nom et sans profil. Seul un identifiant Firebase est créé. Vos jardins sont enregistrés sur notre serveur sous cet identifiant. Un invité ne peut pas enregistrer de consentements sur le serveur. Si vous vous déconnectez, vous perdez l'accès à ces jardins : aucune identité ne permet de les retrouver. Firebase supprime une session invitée environ 30 jours après sa création, même si elle est utilisée. Créer un compte depuis la session invité conserve les jardins.</li>
                 </ul>
                 <ul lang="en">
                   <li>Email address, name (or display name), Firebase identifier (UID), account creation date.</li>
-                  <li>The sign-in provider you use: email/password, Google, or “Sign in with Apple”.</li>
+                  <li>The sign-in provider you use: email/password, Google, “Sign in with Apple”, or guest access.</li>
                   <li>A profile picture, only if you choose to add one.</li>
+                  <li><strong>Guest access</strong> (“Continue without an account”): an anonymous Firebase session, with no email, name or profile. Only a Firebase identifier is created. Your gardens are saved on our server under that identifier. A guest cannot record consents on the server. If you sign out, you lose access to those gardens: no identity can recover them. Firebase deletes a guest session about 30 days after it was created, even if it is in use. Creating an account from the guest session keeps the gardens.</li>
                 </ul>
               </section>
               <section class="legal-block">
@@ -338,14 +356,14 @@
                 <ul lang="fr">
                   <li>Messages et photos que vous choisissez d'envoyer à l'assistant ou au diagnostic de plante.</li>
                   <li>Journaux serveur (adresse IP tronquée, horodatage, requête) à des fins de sécurité et de débogage, conservés 30 jours.</li>
-                  <li>Rapports de plantage transmis à Sentry, <strong>anonymes par défaut</strong> : pile d'appel, version de l'application et modèle d'appareil, sans aucun identifiant — ni compte, ni identifiant d'installation, ni adresse IP.</li>
-                  <li>Si vous activez « Rattacher les diagnostics à mon compte » : votre identifiant Firebase est ajouté à ces rapports, ainsi que la structure de l'écran affiché et les appels réseau.</li>
+                  <li>Rapports de plantage transmis à Sentry, <strong>anonymes par défaut</strong> : pile d'appel, version de l'application, modèle d'appareil et parcours dans l'application avant l'incident (écrans ouverts et actions, sans les appels réseau), sans aucun identifiant — ni compte, ni identifiant d'installation, ni adresse IP. Aucune capture d'écran n'est jamais jointe.</li>
+                  <li>Si vous activez « Rattacher les diagnostics à mon compte » : votre identifiant Firebase est ajouté à ces rapports, ainsi que la structure de l'écran affiché (dont les textes visibles), les appels réseau et des mesures de performance (durée de chargement des écrans et des requêtes), relevées sur environ une session sur dix.</li>
                 </ul>
                 <ul lang="en">
                   <li>Messages and photos you choose to send to the assistant or plant diagnosis.</li>
                   <li>Server logs (truncated IP address, timestamp, request) for security and debugging, kept for 30 days.</li>
-                  <li>Crash reports sent to Sentry, <strong>anonymous by default</strong>: call stack, app version and device model, with no identifier at all — not your account, not an installation identifier, not your IP address.</li>
-                  <li>If you turn on “Link diagnostics to my account”: your Firebase identifier is added to those reports, along with the structure of the displayed screen and network calls.</li>
+                  <li>Crash reports sent to Sentry, <strong>anonymous by default</strong>: call stack, app version, device model and your path through the app before the incident (screens opened and actions, without network calls), with no identifier at all — not your account, not an installation identifier, not your IP address. No screenshot is ever attached.</li>
+                  <li>If you turn on “Link diagnostics to my account”: your Firebase identifier is added to those reports, along with the structure of the displayed screen (including visible text), network calls, and performance measurements (how long screens and requests take to load), sampled on about one session in ten.</li>
                 </ul>
               </section>
               <section class="legal-block">
@@ -522,6 +540,7 @@
             <h2><span lang="fr">6. Durées de conservation</span><span lang="en">6. Data retention</span></h2>
             <ul class="legal-block" style="border:none;background:transparent;padding:0" lang="fr">
               <li><strong>Compte, profil, jardins :</strong> conservés tant que votre compte existe. Ils sont supprimés lorsque vous supprimez votre compte.</li>
+              <li><strong>Accès invité :</strong> Firebase supprime une session invitée environ 30 jours après sa création, même si elle est utilisée. Les jardins qui y étaient rattachés sont alors effacés de notre serveur, au plus tard une semaine après, par une tâche hebdomadaire. Un invité peut aussi supprimer ses données lui-même, depuis l'app, tant que sa session est ouverte.</li>
               <li><strong>Consentements :</strong> conservés jusqu'à 3 ans après la fin du consentement, comme preuve (recommandation CNIL).</li>
               <li><strong>Assistant et diagnostic :</strong> Arbore ne conserve pas vos messages ou photos dans sa base de données ; l'historique affiché reste local sur votre appareil.</li>
               <li><strong>Journaux serveur :</strong> 30 jours, avec des adresses IP tronquées, puis effacés automatiquement.</li>
@@ -529,6 +548,7 @@
             </ul>
             <ul class="legal-block" style="border:none;background:transparent;padding:0" lang="en">
               <li><strong>Account, profile, gardens:</strong> kept while your account exists. Deleted when you delete your account.</li>
+              <li><strong>Guest access:</strong> Firebase deletes a guest session about 30 days after it was created, even if it is in use. The gardens linked to it are then erased from our server, at most one week later, by a weekly job. A guest can also delete their data themselves, from the app, while the session is open.</li>
               <li><strong>Consents:</strong> kept up to 3 years after the consent ends, as proof (CNIL guidance).</li>
               <li><strong>Assistant and diagnosis:</strong> Arbore does not keep your messages or photos in its database; the displayed history remains local to your device.</li>
               <li><strong>Server logs:</strong> 30 days, with truncated IP addresses, then deleted automatically.</li>
