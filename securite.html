@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sécurité et prévention — Arbore</title>
+  <meta name="description" content="Protéger votre compte Arbore, savoir ce qu'Arbore fait de vos données, et signaler un problème ou une faille de sécurité." />
+  <meta name="author" content="Arbore" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#123d2a" />
+  <link rel="canonical" href="https://www.arbore.app/securite" />
+
+  <meta property="og:title" content="Sécurité et prévention — Arbore" />
+  <meta property="og:site_name" content="Arbore" />
+  <meta property="og:description" content="Protéger votre compte, ce qu'Arbore fait de vos données, signaler un problème ou une faille." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.arbore.app/securite" />
+
+  <link rel="icon" type="image/png" sizes="48x48" href="https://www.arbore.app/favicon.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://www.arbore.app/assets/favicon-48x48.png" />
+  <link rel="shortcut icon" href="https://www.arbore.app/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://www.arbore.app/assets/apple-touch-icon.png" />
+  <link rel="manifest" href="https://www.arbore.app/site.webmanifest" />
+
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/inter.css">
+
+  <style>
+    /* Mêmes couleurs que support.html, sauf deux teintes foncées pour que tout
+       texte courant atteigne 4,5:1 (WCAG 2.1 AA) sur le fond crème et sur le
+       papier : --muted-strong (5,6:1 sur crème) et --green-text (5,9:1). */
+    :root {
+      --forest: #123d2a;
+      --forest-2: #194d36;
+      --green-text: #236b38;
+      --mint-soft: #ecfff5;
+      --cream: #f7f3ec;
+      --paper: #fffdf8;
+      --text: #173326;
+      --muted-strong: #55645c;
+      --line: rgba(18, 61, 42, 0.12);
+      --line-strong: rgba(18, 61, 42, 0.22);
+      --shadow: 0 24px 70px rgba(18, 61, 42, 0.14);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    button { font: inherit; }
+    :focus-visible { outline: 3px solid var(--forest); outline-offset: 3px; border-radius: 4px; }
+    .container { width: min(1060px, calc(100% - 40px)); margin: 0 auto; }
+
+    .skip-link {
+      position: absolute; left: 16px; top: -60px; z-index: 50;
+      padding: 10px 16px; border-radius: 999px;
+      background: var(--forest); color: white; font-weight: 800; text-decoration: none;
+    }
+    .skip-link:focus { top: 12px; }
+
+    .nav {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(247, 243, 236, 0.94);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand {
+      display: flex; align-items: center; gap: 12px;
+      color: var(--forest); font-size: 1.35rem; font-weight: 800; letter-spacing: -0.04em; text-decoration: none;
+    }
+    .logo-mark { width: 38px; height: 38px; border-radius: 12px; background: var(--forest); object-fit: cover; }
+    .nav-right { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .nav-links, .footer-links {
+      display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+      color: var(--muted-strong); font-size: 0.95rem; font-weight: 700;
+    }
+    .nav-links a, .footer-links a { text-decoration: none; }
+    .nav-links a:hover, .footer-links a:hover { color: var(--forest); text-decoration: underline; }
+    .nav-links a[aria-current="page"] { color: var(--forest); }
+    .lang-toggle { display: inline-flex; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 999px; background: white; }
+    .lang-toggle button {
+      border: 0; padding: 8px 14px; min-height: 44px; min-width: 44px;
+      background: transparent; color: var(--muted-strong); cursor: pointer; font-size: 0.85rem; font-weight: 800;
+    }
+    .lang-toggle button[aria-pressed="true"] { background: var(--forest); color: white; }
+
+    .hero { padding: 64px 0 36px; }
+    .section-label {
+      margin-bottom: 12px; color: var(--green-text);
+      font-size: 0.85rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    h1 {
+      max-width: 820px; margin-bottom: 18px; color: var(--forest);
+      font-size: clamp(2.3rem, 6vw, 3.8rem); line-height: 1.02; letter-spacing: -0.05em;
+    }
+    .hero-copy { max-width: 720px; color: var(--muted-strong); font-size: 1.08rem; line-height: 1.7; }
+
+    .toc { margin-top: 26px; }
+    .toc h2 { font-size: 0.95rem; color: var(--forest); margin-bottom: 8px; }
+    .toc ol { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; }
+    .toc a {
+      display: inline-flex; align-items: center; min-height: 44px; padding: 10px 18px;
+      border: 1px solid var(--line-strong); border-radius: 999px; background: white;
+      color: var(--forest); font-weight: 800; text-decoration: none;
+    }
+    .toc a:hover { text-decoration: underline; }
+
+    .page { padding: 8px 0 86px; }
+    .notice {
+      margin-bottom: 28px; padding: 34px;
+      border: 1px solid var(--line); border-radius: var(--radius-xl);
+      background: var(--paper); box-shadow: var(--shadow);
+      scroll-margin-top: 100px;
+    }
+    .notice-number { color: var(--green-text); font-size: 0.85rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+    .notice h2 { margin: 4px 0 12px; color: var(--forest); font-size: clamp(1.5rem, 3.2vw, 2rem); letter-spacing: -0.03em; line-height: 1.15; }
+    .notice h3 { margin: 26px 0 10px; color: var(--forest); font-size: 1.15rem; }
+    .notice p, .notice li, .notice td { color: var(--text); font-size: 1rem; }
+    .notice .lead { color: var(--muted-strong); font-size: 1.05rem; }
+    .notice ul { padding-left: 22px; }
+    .notice li { margin-bottom: 8px; }
+    .notice p + p { margin-top: 10px; }
+    .notice a { color: var(--green-text); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+    .notice a:hover { color: var(--forest); }
+    .ui { font-weight: 700; color: var(--forest); }
+
+    .table-wrap { overflow-x: auto; margin-top: 14px; border: 1px solid var(--line-strong); border-radius: var(--radius-lg); }
+    table { width: 100%; min-width: 620px; border-collapse: collapse; background: white; }
+    caption { text-align: left; padding: 14px 16px 6px; color: var(--muted-strong); font-size: 0.92rem; }
+    th, td { padding: 12px 16px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+    thead th { background: var(--mint-soft); color: var(--forest); font-size: 0.92rem; border-top: 0; }
+    tbody th { color: var(--forest); font-weight: 700; font-size: 1rem; }
+    td small { display: block; margin-top: 4px; color: var(--muted-strong); font-size: 0.9rem; }
+
+    .callout {
+      margin-top: 16px; padding: 16px 18px;
+      border-left: 4px solid var(--forest); border-radius: 0 12px 12px 0; background: var(--mint-soft);
+    }
+
+    footer { padding: 42px 0; border-top: 1px solid var(--line); color: var(--muted-strong); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+
+    html[data-lang="fr"] [lang="en"] { display: none !important; }
+    html[data-lang="en"] [lang="fr"] { display: none !important; }
+
+    @media (max-width: 860px) {
+      .nav-inner { align-items: flex-start; flex-direction: column; padding: 16px 0; }
+      .notice { padding: 22px; }
+    }
+  </style>
+
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6eebdc6e74884f5299e6fb8c3ee707c4"}'></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu"><span lang="fr">Aller au contenu</span><span lang="en">Skip to content</span></a>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="Arbore">
+        <img class="logo-mark" src="assets/arbore_logo-128.png" width="38" height="38" alt="" />
+        <span>Arbore</span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Navigation">
+          <a href="index.html"><span lang="fr">Accueil</span><span lang="en">Home</span></a>
+          <a href="support.html"><span lang="fr">Support</span><span lang="en">Support</span></a>
+          <a href="securite.html" aria-current="page"><span lang="fr">Sécurité</span><span lang="en">Security</span></a>
+          <a href="privacy.html"><span lang="fr">Confidentialité</span><span lang="en">Privacy</span></a>
+          <a href="terms.html"><span lang="fr">Conditions</span><span lang="en">Terms</span></a>
+        </nav>
+        <div class="lang-toggle" role="group" aria-label="Langue / Language">
+          <button type="button" data-set-lang="fr" aria-pressed="true">FR</button>
+          <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <!-- ===================== FRANÇAIS ===================== -->
+    <div lang="fr">
+      <section class="hero" aria-labelledby="titre-fr">
+        <div class="container">
+          <p class="section-label">Sécurité et prévention</p>
+          <h1 id="titre-fr">Protéger votre compte et vos données</h1>
+          <p class="hero-copy">
+            Trois notices courtes : les gestes qui protègent votre compte, ce qu'Arbore fait de vos données,
+            et comment nous signaler un problème ou une faille. Elles résument la
+            <a href="privacy.html" style="color:var(--green-text);font-weight:700">politique de confidentialité (version 2.8 du 23 décembre 2026)</a>,
+            qui fait foi.
+          </p>
+          <nav class="toc" aria-labelledby="sommaire-fr">
+            <h2 id="sommaire-fr">Sommaire</h2>
+            <ol>
+              <li><a href="#proteger-compte">1. Protéger votre compte</a></li>
+              <li><a href="#vos-donnees">2. Ce qu'Arbore fait de vos données</a></li>
+              <li><a href="#signaler">3. Signaler un problème ou une faille</a></li>
+            </ol>
+          </nav>
+        </div>
+      </section>
+
+      <div class="page">
+        <div class="container">
+
+          <section class="notice" id="proteger-compte" aria-labelledby="n1-fr">
+            <p class="notice-number">Notice 1</p>
+            <h2 id="n1-fr">Protéger votre compte</h2>
+            <p class="lead">Votre compte Arbore garde vos jardins et vos plantes. Quelques gestes simples suffisent à le protéger.</p>
+
+            <h3>Pour vous connecter</h3>
+            <ul>
+              <li>Utilisez de préférence la connexion avec Apple ou Google : vous n'avez pas de mot de passe de plus à retenir.</li>
+              <li>Si vous créez un compte avec une adresse e-mail, choisissez un mot de passe que vous n'utilisez nulle part ailleurs.</li>
+              <li>
+                Vous pouvez aussi essayer l'app sans compte, avec <span class="ui">« Continuer sans compte »</span>.
+                En invité, vous perdez vos jardins si vous vous déconnectez. Et Firebase supprime la session invitée
+                environ 30 jours après sa création, même si vous l'utilisez tous les jours ; les jardins qui y sont
+                rattachés sont ensuite effacés de nos serveurs sous une semaine. Créez un compte pour les garder :
+                vos jardins vous suivent.
+              </li>
+            </ul>
+
+            <h3>Ce qu'Arbore ne vous demandera jamais</h3>
+            <ul>
+              <li>Votre mot de passe, par e-mail, sur Discord, par message ou par téléphone.</li>
+              <li>Un code de connexion reçu par SMS ou par e-mail.</li>
+              <li>Un paiement en dehors de l'App Store.</li>
+            </ul>
+            <p class="callout">Si quelqu'un vous le demande au nom d'Arbore, ne répondez pas et prévenez-nous (<a href="#signaler">notice 3</a>).</p>
+
+            <h3>Les bons réflexes</h3>
+            <ul>
+              <li>Gardez l'app à jour : chaque version corrige des défauts, parfois de sécurité.</li>
+              <li>Sur un appareil partagé, déconnectez-vous après usage.</li>
+              <li>Téléchargez Arbore uniquement depuis l'App Store, ou depuis TestFlight si vous êtes bêta-testeur.</li>
+              <li>
+                Si vous pensez que quelqu'un a accès à votre compte, changez votre mot de passe (dans l'app :
+                <span class="ui">Profil › Compte › Changer le mot de passe</span> ; pour une connexion Apple ou Google,
+                chez Apple ou Google) et écrivez-nous (<a href="#signaler">notice 3</a>).
+              </li>
+              <li>
+                Pour supprimer votre compte : onglet <span class="ui">Profil</span>, section <span class="ui">Compte</span>,
+                <span class="ui">Fermer le compte</span>, puis <span class="ui">Fermer mon compte</span> et confirmez votre identité.
+                Votre compte, votre profil, vos jardins et vos consentements sont alors effacés de nos serveurs et de l'appareil,
+                ainsi que l'historique de l'assistant gardé sur le téléphone.
+              </li>
+            </ul>
+          </section>
+
+          <section class="notice" id="vos-donnees" aria-labelledby="n2-fr">
+            <p class="notice-number">Notice 2</p>
+            <h2 id="n2-fr">Ce qu'Arbore fait de vos données</h2>
+            <p class="lead">
+              Arbore ne garde que ce qu'il faut pour faire fonctionner l'app, et ne vend aucune donnée.
+              Le détail complet est dans la <a href="privacy.html">politique de confidentialité</a> (version 2.8), dans l'app et sur ce site.
+            </p>
+
+            <div class="table-wrap" role="region" aria-labelledby="table-donnees-fr" tabindex="0">
+              <table>
+                <caption id="table-donnees-fr">Les principales données, pourquoi nous les traitons et où elles sont</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Donnée</th>
+                    <th scope="col">Pourquoi</th>
+                    <th scope="col">Où</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Votre adresse e-mail, votre identifiant de connexion et votre profil (photo comprise, si vous en choisissez une)</th>
+                    <td>Vous connecter et retrouver vos jardins</td>
+                    <td>Firebase Authentication (Google) et notre base de données MongoDB Atlas, à Paris</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Vos jardins : forme, dimensions, plantes, style</th>
+                    <td>Afficher vos jardins et adapter les conseils</td>
+                    <td>Base de données MongoDB Atlas, à Paris</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">La ville du jardin, ou sa position arrondie à environ 1 km, seulement si vous l'autorisez. L'adresse, elle, n'est jamais gardée</th>
+                    <td>Connaître le climat de votre département. Météo-France ne reçoit que le numéro du département</td>
+                    <td>Base de données MongoDB Atlas, à Paris</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Si vous l'avez accepté : la photo envoyée au diagnostic, avec le nom de la plante et les couleurs du feuillage ; les messages de la conversation avec l'assistant</th>
+                    <td>Diagnostiquer une plante, répondre à vos questions. Aucun identifiant de compte ni aucune position n'est envoyé</td>
+                    <td>
+                      Mistral AI, dans l'Union européenne, sans entraînement de ses modèles sur vos données
+                      <small>Arbore ne les garde pas : l'historique reste sur votre téléphone. Mistral AI les conserve 30 jours au plus pour détecter les abus.</small>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Les rapports de plantage : erreur, version de l'app, modèle d'appareil, écrans parcourus</th>
+                    <td>Corriger les bugs. Sans votre accord, ils ne contiennent ni compte ni adresse IP. Jamais de capture d'écran</td>
+                    <td>Sentry, données stockées dans l'Union européenne</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">L'adresse IP de connexion, tronquée</th>
+                    <td>Sécurité du serveur</td>
+                    <td>Serveur OVHcloud à Gravelines (France), journaux effacés après 30 jours</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="margin-top:12px">
+              Tous les échanges entre l'app et notre serveur passent, chiffrés, par le réseau de Cloudflare
+              (société américaine). La liste complète, consentements et prestataires compris, est dans la
+              <a href="privacy.html">politique de confidentialité</a>.
+            </p>
+
+            <h3>Ce qui reste sur votre téléphone</h3>
+            <ul>
+              <li>L'image de la caméra pendant la réalité augmentée, et la carte de la pièce qui sert à réafficher un jardin.</li>
+              <li>Le diagnostic des plantes, si vous refusez l'analyse par intelligence artificielle : il se fait alors sur le téléphone.</li>
+              <li>Les modèles 3D des plantes, une fois téléchargés.</li>
+            </ul>
+
+            <h3>Vos choix</h3>
+            <ul>
+              <li>
+                L'analyse par intelligence artificielle est désactivée tant que vous n'avez pas répondu à l'écran qui la présente.
+                Vous changez d'avis dans <span class="ui">Profil › Confidentialité › Paramètres de confidentialité</span>,
+                réglage <span class="ui">Diagnostic et assistant par IA</span>.
+              </li>
+              <li>
+                <span class="ui">Rattacher les diagnostics à mon compte</span> est un choix séparé, désactivé par défaut.
+                Il aide à corriger un bug qui vous touche, en ajoutant aux rapports votre identifiant, la structure de
+                l'écran affiché (textes visibles compris) et les appels réseau.
+              </li>
+            </ul>
+
+            <h3>Vos droits</h3>
+            <p>
+              Vous pouvez demander à voir, corriger ou supprimer vos données, et supprimer votre compte vous-même depuis
+              l'app (<a href="#proteger-compte">notice 1</a>). Pour toute question ou pour exercer vos droits, écrivez à
+              <a href="mailto:support@arbore.app">support@arbore.app</a> : nous répondons sous un mois au plus, comme le
+              prévoit le RGPD. Vous pouvez aussi saisir la <a href="https://www.cnil.fr/fr/plaintes" rel="noopener">CNIL</a>
+              si vous estimez que vos droits ne sont pas respectés.
+            </p>
+          </section>
+
+          <section class="notice" id="signaler" aria-labelledby="n3-fr">
+            <p class="notice-number">Notice 3</p>
+            <h2 id="n3-fr">Signaler un problème ou une faille</h2>
+            <p class="lead">Un bug, un compte qui semble piraté ou une faille de sécurité : dites-le-nous, nous répondons à chaque message.</p>
+
+            <div class="table-wrap" role="region" aria-labelledby="table-signaler-fr" tabindex="0">
+              <table>
+                <caption id="table-signaler-fr">Comment nous prévenir, selon la situation</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Ce qui se passe</th>
+                    <th scope="col">Comment nous prévenir</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Un bug, un écran qui ne répond pas</th>
+                    <td>La page <a href="support.html">Support</a>, ou le Discord si vous êtes bêta-testeur. Dans TestFlight, une capture d'écran propose aussi d'envoyer un retour</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Quelqu'un vous demande votre mot de passe au nom d'Arbore</th>
+                    <td>Ne répondez pas, faites une capture et écrivez-nous à <a href="mailto:support@arbore.app?subject=Tentative%20d%27hame%C3%A7onnage">support@arbore.app</a></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Vous pensez que quelqu'un utilise votre compte</th>
+                    <td>Changez votre mot de passe, puis écrivez-nous à <a href="mailto:support@arbore.app?subject=Compte%20compromis">support@arbore.app</a></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Vous avez trouvé une faille de sécurité</th>
+                    <td>Écrivez-nous à <a href="mailto:support@arbore.app?subject=Faille%20de%20s%C3%A9curit%C3%A9">support@arbore.app</a> avec les étapes pour la reproduire, sans la publier</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Pour une faille de sécurité</h3>
+            <ul>
+              <li>Ne testez que sur votre propre compte, jamais sur celui d'un autre utilisateur.</li>
+              <li>Ne lancez pas de scan ni de test de charge sur nos serveurs sans accord écrit de l'équipe.</li>
+              <li>Laissez-nous le temps de corriger avant d'en parler publiquement.</li>
+            </ul>
+            <p>
+              Nous accusons réception sous 7 jours et vous tenons informé de la correction. Arbore est un projet étudiant
+              et ne propose pas de récompense pour les failles signalées.
+            </p>
+          </section>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== ENGLISH ===================== -->
+    <div lang="en">
+      <section class="hero" aria-labelledby="titre-en">
+        <div class="container">
+          <p class="section-label">Security and prevention</p>
+          <h1 id="titre-en">Protect your account and your data</h1>
+          <p class="hero-copy">
+            Three short notices: the habits that protect your account, what Arbore does with your data, and how to
+            report a problem or a security flaw to us. They summarise the
+            <a href="privacy.html" style="color:var(--green-text);font-weight:700">privacy policy (version 2.8, 23 December 2026)</a>,
+            which prevails.
+          </p>
+          <nav class="toc" aria-labelledby="sommaire-en">
+            <h2 id="sommaire-en">Contents</h2>
+            <ol>
+              <li><a href="#protect-account">1. Protect your account</a></li>
+              <li><a href="#your-data">2. What Arbore does with your data</a></li>
+              <li><a href="#report">3. Report a problem or a flaw</a></li>
+            </ol>
+          </nav>
+        </div>
+      </section>
+
+      <div class="page">
+        <div class="container">
+
+          <section class="notice" id="protect-account" aria-labelledby="n1-en">
+            <p class="notice-number">Notice 1</p>
+            <h2 id="n1-en">Protect your account</h2>
+            <p class="lead">Your Arbore account keeps your gardens and your plants. A few simple habits are enough to protect it.</p>
+
+            <h3>Signing in</h3>
+            <ul>
+              <li>Prefer signing in with Apple or Google: you have no extra password to remember.</li>
+              <li>If you create an account with an email address, choose a password you use nowhere else.</li>
+              <li>
+                You can also try the app without an account, with <span class="ui">“Continue without an account”</span>.
+                As a guest, you lose your gardens if you sign out. And Firebase deletes the guest session about 30 days
+                after it was created, even if you use it every day; the gardens linked to it are then erased from our
+                servers within a week. Create an account to keep them: your gardens come with you.
+              </li>
+            </ul>
+
+            <h3>What Arbore will never ask you for</h3>
+            <ul>
+              <li>Your password, by email, on Discord, by message or by phone.</li>
+              <li>A sign-in code received by text message or email.</li>
+              <li>A payment outside the App Store.</li>
+            </ul>
+            <p class="callout">If someone asks you for one of these on behalf of Arbore, do not reply, and let us know (<a href="#report">notice 3</a>).</p>
+
+            <h3>Good habits</h3>
+            <ul>
+              <li>Keep the app up to date: every version fixes defects, sometimes security ones.</li>
+              <li>On a shared device, sign out after use.</li>
+              <li>Download Arbore only from the App Store, or from TestFlight if you are a beta tester.</li>
+              <li>
+                If you think someone has access to your account, change your password (in the app:
+                <span class="ui">Profile › Account › Change password</span>; for Apple or Google sign-in, with Apple or
+                Google) and write to us (<a href="#report">notice 3</a>).
+              </li>
+              <li>
+                To delete your account: <span class="ui">Profile</span> tab, <span class="ui">Account</span> section,
+                <span class="ui">Close account</span>, then <span class="ui">Close my account</span> and confirm your identity.
+                Your account, profile, gardens and consent records are then erased from our servers and from the device,
+                along with the assistant history kept on the phone.
+              </li>
+            </ul>
+          </section>
+
+          <section class="notice" id="your-data" aria-labelledby="n2-en">
+            <p class="notice-number">Notice 2</p>
+            <h2 id="n2-en">What Arbore does with your data</h2>
+            <p class="lead">
+              Arbore keeps only what the app needs to work, and sells no data. The full detail is in the
+              <a href="privacy.html">privacy policy</a> (version 2.8), in the app and on this site.
+            </p>
+
+            <div class="table-wrap" role="region" aria-labelledby="table-data-en" tabindex="0">
+              <table>
+                <caption id="table-data-en">The main data, why we process it and where it is</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Data</th>
+                    <th scope="col">Why</th>
+                    <th scope="col">Where</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Your email address, your sign-in identifier and your profile (including a photo, if you choose one)</th>
+                    <td>To sign you in and find your gardens</td>
+                    <td>Firebase Authentication (Google) and our MongoDB Atlas database, in Paris</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Your gardens: shape, dimensions, plants, style</th>
+                    <td>To display your gardens and tailor the advice</td>
+                    <td>MongoDB Atlas database, in Paris</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">The garden's city, or its position rounded to about 1 km, only if you allow it. The address itself is never kept</th>
+                    <td>To know the climate of your French département. Météo-France only receives the département number</td>
+                    <td>MongoDB Atlas database, in Paris</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">If you agreed: the photo sent for a diagnosis, with the plant's name and the leaf colours; the messages of the conversation with the assistant</th>
+                    <td>To diagnose a plant and answer your questions. No account identifier and no location is sent</td>
+                    <td>
+                      Mistral AI, in the European Union, with no training of its models on your data
+                      <small>Arbore does not keep them: the history stays on your phone. Mistral AI keeps them for at most 30 days to detect abuse.</small>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Crash reports: error, app version, device model, screens visited</th>
+                    <td>To fix bugs. Without your agreement, they contain no account and no IP address. Never a screenshot</td>
+                    <td>Sentry, data stored in the European Union</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">The connection IP address, truncated</th>
+                    <td>Server security</td>
+                    <td>OVHcloud server in Gravelines (France), logs erased after 30 days</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="margin-top:12px">
+              All exchanges between the app and our server travel, encrypted, through the network of Cloudflare
+              (a US company). The full list, including consent records and providers, is in the
+              <a href="privacy.html">privacy policy</a>.
+            </p>
+
+            <h3>What stays on your phone</h3>
+            <ul>
+              <li>The camera image during augmented reality, and the map of the room used to show a garden again.</li>
+              <li>The plant diagnosis, if you decline the artificial intelligence analysis: it then runs on the phone.</li>
+              <li>The 3D plant models, once downloaded.</li>
+            </ul>
+
+            <h3>Your choices</h3>
+            <ul>
+              <li>
+                The artificial intelligence analysis stays off until you have answered the screen that presents it.
+                You can change your mind under <span class="ui">Profile › Privacy › Privacy settings</span>,
+                setting <span class="ui">AI diagnosis and assistant</span>.
+              </li>
+              <li>
+                <span class="ui">Link diagnostics to my account</span> is a separate choice, off by default. It helps fix a
+                bug that affects you, by adding to the reports your identifier, the structure of the displayed screen
+                (including visible text) and network calls.
+              </li>
+            </ul>
+
+            <h3>Your rights</h3>
+            <p>
+              You can ask to see, correct or delete your data, and delete your account yourself from the app
+              (<a href="#protect-account">notice 1</a>). For any question or to exercise your rights, write to
+              <a href="mailto:support@arbore.app">support@arbore.app</a>: we reply within one month at most, as the GDPR
+              requires. You can also complain to the <a href="https://www.cnil.fr/en/home" rel="noopener">CNIL</a>, the
+              French data protection authority, or to your local authority, if you believe your rights are not respected.
+            </p>
+          </section>
+
+          <section class="notice" id="report" aria-labelledby="n3-en">
+            <p class="notice-number">Notice 3</p>
+            <h2 id="n3-en">Report a problem or a flaw</h2>
+            <p class="lead">A bug, an account that seems hacked or a security flaw: tell us, we answer every message.</p>
+
+            <div class="table-wrap" role="region" aria-labelledby="table-report-en" tabindex="0">
+              <table>
+                <caption id="table-report-en">How to reach us, depending on the situation</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">What is happening</th>
+                    <th scope="col">How to let us know</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">A bug, a screen that does not respond</th>
+                    <td>The <a href="support.html">Support</a> page, or Discord if you are a beta tester. In TestFlight, taking a screenshot also offers to send feedback</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Someone asks for your password on behalf of Arbore</th>
+                    <td>Do not reply, take a screenshot and write to us at <a href="mailto:support@arbore.app?subject=Phishing%20attempt">support@arbore.app</a></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">You think someone is using your account</th>
+                    <td>Change your password, then write to us at <a href="mailto:support@arbore.app?subject=Compromised%20account">support@arbore.app</a></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">You have found a security flaw</th>
+                    <td>Write to us at <a href="mailto:support@arbore.app?subject=Security%20flaw">support@arbore.app</a> with the steps to reproduce it, without publishing it</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>For a security flaw</h3>
+            <ul>
+              <li>Test only on your own account, never on another user's.</li>
+              <li>Do not run scans or load tests against our servers without the team's written agreement.</li>
+              <li>Give us time to fix it before talking about it publicly.</li>
+            </ul>
+            <p>
+              We acknowledge receipt within 7 days and keep you informed of the fix. Arbore is a student project and
+              offers no reward for reported flaws.
+            </p>
+          </section>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <a href="index.html" class="brand" aria-label="Arbore">
+        <img class="logo-mark" src="assets/arbore_logo-128.png" width="38" height="38" alt="" />
+        <span>Arbore</span>
+      </a>
+      <nav class="footer-links" aria-label="Pied de page / Footer">
+        <a href="mailto:support@arbore.app">support@arbore.app</a>
+        <a href="support.html"><span lang="fr">Support</span><span lang="en">Support</span></a>
+        <a href="privacy.html"><span lang="fr">Confidentialité</span><span lang="en">Privacy</span></a>
+        <a href="terms.html"><span lang="fr">Conditions</span><span lang="en">Terms</span></a>
+        <a href="mentions-legales.html"><span lang="fr">Mentions légales</span><span lang="en">Legal notice</span></a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var buttons = document.querySelectorAll('.lang-toggle button');
+
+      function apply(lang) {
+        lang = (lang === 'en') ? 'en' : 'fr';
+        root.setAttribute('data-lang', lang);
+        root.setAttribute('lang', lang);
+        document.title = lang === 'en' ? 'Security and prevention — Arbore' : 'Sécurité et prévention — Arbore';
+        buttons.forEach(function (button) {
+          button.setAttribute('aria-pressed', button.getAttribute('data-set-lang') === lang ? 'true' : 'false');
+        });
+        try { localStorage.setItem('arbore-lang', lang); } catch (error) {}
+      }
+
+      var queryLanguage = new URLSearchParams(window.location.search).get('lang');
+      var storedLanguage = null;
+      try { storedLanguage = localStorage.getItem('arbore-lang'); } catch (error) {}
+      var browserLanguage = (navigator.language || 'fr').toLowerCase().indexOf('en') === 0 ? 'en' : 'fr';
+      apply(queryLanguage || storedLanguage || browserLanguage);
+
+      buttons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          apply(button.getAttribute('data-set-lang'));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
