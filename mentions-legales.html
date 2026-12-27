@@ -29,9 +29,9 @@
 
   <style>
     :root {
-      --forest: #123d2a; --forest-2: #194d36; --green: #2f8f46;
+      --forest: #123d2a; --forest-2: #194d36; --green: #2f8f46; --green-text: #3D7749;
       --mint: #c9f4df; --mint-soft: #ecfff5; --cream: #f7f3ec; --paper: #fffdf8;
-      --text: #173326; --muted: #65756d; --line: rgba(18, 61, 42, 0.12);
+      --text: #173326; --muted: #565C53; --line: rgba(18, 61, 42, 0.12);
       --shadow: 0 24px 70px rgba(18, 61, 42, 0.14); --radius-xl: 28px; --radius-lg: 20px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -51,7 +51,7 @@
     .lang-toggle button { border: 0; background: transparent; cursor: pointer; font-family: inherit; font-weight: 800; font-size: 0.85rem; color: var(--muted); padding: 8px 14px; }
     .lang-toggle button[aria-pressed="true"] { background: var(--forest); color: white; }
     .hero { padding: 64px 0 36px; }
-    .section-label { color: var(--green); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.78rem; margin-bottom: 12px; }
+    .section-label { color: var(--green-text); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.78rem; margin-bottom: 12px; }
     h1 { max-width: 820px; color: var(--forest); font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.0; letter-spacing: -0.05em; margin-bottom: 18px; }
     .hero p { max-width: 760px; color: var(--muted); font-size: 1.08rem; line-height: 1.7; }
     .quick-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
@@ -158,8 +158,8 @@
 
             <section class="legal-block">
               <h3><span lang="fr">Données personnelles</span><span lang="en">Personal data</span></h3>
-              <p lang="fr">Le traitement de vos données est décrit dans notre <a href="privacy.html" style="color:var(--green);font-weight:700">Politique de confidentialité</a>. Autorité de contrôle : la CNIL (cnil.fr).</p>
-              <p lang="en">The processing of your data is described in our <a href="privacy.html" style="color:var(--green);font-weight:700">Privacy Policy</a>. Supervisory authority: the French CNIL (cnil.fr).</p>
+              <p lang="fr">Le traitement de vos données est décrit dans notre <a href="privacy.html" style="color:var(--green-text);font-weight:700;text-decoration:underline;text-underline-offset:2px">Politique de confidentialité</a>. Autorité de contrôle : la CNIL (cnil.fr).</p>
+              <p lang="en">The processing of your data is described in our <a href="privacy.html" style="color:var(--green-text);font-weight:700;text-decoration:underline;text-underline-offset:2px">Privacy Policy</a>. Supervisory authority: the French CNIL (cnil.fr).</p>
             </section>
           </div>
 
