@@ -64,13 +64,13 @@
       --forest: #123d2a;
       --forest-2: #194d36;
       --green: #2f8f46;
-      --green-text: #297d3d; /* --green sur crème : 3,7:1. Celui-ci : 4,6:1 (WCAG AA). */
+      --green-text: #3D7749; /* UI Kit successText : 4,8:1 sur crème (WCAG AA). --green reste pour les surfaces. */
       --mint: #c9f4df;
       --mint-soft: #ecfff5;
       --cream: #f7f3ec;
       --paper: #fffdf8;
       --text: #173326;
-      --muted: #617169; /* était #65756d : 4,4:1 sur crème, sous le seuil AA */
+      --muted: #565C53; /* UI Kit textSecondary : 6,2:1 sur crème (était #65756d : 4,4:1). */
       --line: rgba(18, 61, 42, 0.12);
       --shadow: 0 24px 70px rgba(18, 61, 42, 0.14);
       --radius-xl: 28px;
@@ -786,7 +786,7 @@
 
     summary::after {
       content: "+";
-      color: var(--green);
+      color: var(--green-text);
       font-size: 1.2rem;
     }
 
