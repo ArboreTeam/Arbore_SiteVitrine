@@ -1,0 +1,54 @@
+{
+  "ordinateur": {
+    "lien": 1,
+    "zone": {
+      "largeur": 223,
+      "hauteur": 44
+    },
+    "couleurs": {
+      "color": "rgb(86, 92, 83)",
+      "bg": "rgb(247, 243, 236)",
+      "font": "16px 500"
+    },
+    "contraste": 6.22,
+    "tabulations": 12,
+    "focusAtteint": true,
+    "contour": "solid 3px rgb(18, 61, 42)",
+    "tabApresEntree": "dans #inscription : input[email]",
+    "arrivee": {
+      "basEnTete": 77,
+      "hautEtiquette": 207,
+      "hautTitre": 234,
+      "url": "#inscription",
+      "defilement": 5375,
+      "maxDefilement": 5693
+    },
+    "titreVisible": true
+  },
+  "mobile": {
+    "lien": 1,
+    "zone": {
+      "largeur": 223,
+      "hauteur": 44
+    },
+    "couleurs": {
+      "color": "rgb(86, 92, 83)",
+      "bg": "rgb(247, 243, 236)",
+      "font": "16px 500"
+    },
+    "contraste": 6.22,
+    "tabulations": 6,
+    "focusAtteint": true,
+    "contour": "solid 3px rgb(18, 61, 42)",
+    "tabApresEntree": "dans #inscription : input[email]",
+    "arrivee": {
+      "basEnTete": 69,
+      "hautEtiquette": 175,
+      "hautTitre": 202,
+      "url": "#inscription",
+      "defilement": 8830,
+      "maxDefilement": 9641
+    },
+    "titreVisible": true
+  }
+}
