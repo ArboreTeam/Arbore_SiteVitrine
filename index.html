@@ -285,6 +285,46 @@
       text-underline-offset: 4px;
     }
 
+    /* Liens secondaires du hero : sous les deux boutons, qui restent l'action
+       principale. Zone de toucher de 44 px au moins (UI Kit §9). */
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      column-gap: 28px;
+      margin-top: 12px;
+    }
+
+    .hero-links .calculator-link,
+    .hero-link-discret {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-top: 0;
+      padding: 0;
+      /* En flex, l'espace avant la flèche du calculateur disparaît. */
+      gap: 0.3em;
+    }
+
+    /* Plus discret que le calculateur : gris du UI Kit (textSecondary,
+       6,2:1 sur crème), graisse normale, toujours souligné. */
+    .hero-link-discret {
+      color: var(--muted);
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .hero-link-discret:hover {
+      color: var(--forest);
+    }
+
+    .hero-links a:focus-visible {
+      outline: 3px solid var(--forest);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
     .phone-stage {
       position: relative;
       min-height: 600px;
@@ -648,6 +688,12 @@
 
     #app-web {
       scroll-margin-top: 90px;
+    }
+
+    /* Arrivée par le lien du hero : la section s'arrête sous l'en-tête fixe
+       (76 px), son titre reste visible. */
+    #inscription {
+      scroll-margin-top: 76px;
     }
 
     .web-tools {
@@ -1146,9 +1192,12 @@
             <a class="btn btn-secondary" href="https://web.arbore.app/">Ouvrir l’app web</a>
           </div>
 
-          <a class="calculator-link" href="/calculateur-plantes-massif/">
-            Combien de plants pour mon massif ? <span aria-hidden="true">→</span>
-          </a>
+          <div class="hero-links">
+            <a class="calculator-link" href="/calculateur-plantes-massif/">
+              Combien de plants pour mon massif ? <span aria-hidden="true">→</span>
+            </a>
+            <a class="hero-link-discret" href="#inscription">Être prévenu des nouveautés</a>
+          </div>
         </div>
 
         <div class="phone-stage" aria-label="Aperçu de l'application Arbore">
